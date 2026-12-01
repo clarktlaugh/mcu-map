@@ -113,6 +113,18 @@ const R = [
 ["nightcrawler","Kurt Wagner","Nightcrawler",["mutant"],["xmen"],"Announced for Avengers: Doomsday","Teleporter from the Fox X-Men films.","Role in the MCU not yet revealed.","Teleportation.",{av5:"Announced cast."}],
 ["cyclops","Scott Summers","Cyclops",["mutant"],["xmen"],"Announced for Avengers: Doomsday","X-Men field leader from the Fox films.","Role in the MCU not yet revealed.","Optic blasts.",{av5:"Announced cast."}],
 ["beast","Hank McCoy","Beast",["mutant"],["xmen"],"Alive","A mutant scientist in the universe where Monica is stranded.","Examines Monica Rambeau.","Strength; genius.",{mrv:"Mid-credits appearance.",av5:"Announced cast."}],
+// Deadpool & Wolverine
+["pyro","John Allerdyce","Pyro",["mutant"],[],"Deceased","A fire-controlling mutant pruned to the Void.","Served as Cassandra Nova's lieutenant while secretly working for Mr. Paradox; Cassandra killed him.","Fire control.",{dpw:"Cassandra's lieutenant."}],
+["sabretooth","Victor Creed","Sabretooth",["mutant"],[],"Deceased","Logan's old enemy, pruned to the Void.","Fought Logan for Cassandra Nova and was beheaded.","Claws; healing.",{dpw:"Killed by Logan."}],
+["juggernaut","Juggernaut",null,["mutant"],[],"Unknown","An unstoppable brute in Cassandra Nova's army.","Cassandra's enforcer; Deadpool and Wolverine steal his helmet to shield against her telepathy.","Unstoppable momentum.",{dpw:"Cassandra's enforcer."}],
+["alioth","Alioth",null,["cosmic"],[],"Alive","A cloud-like creature that devours everything pruned to the Void.","He Who Remains used it to end the first Multiversal War. Sylvie enchanted it; Cassandra Nova kept it at bay with offerings.","Consumes matter and time.",{loki1:"Guards the way to the Citadel.",dpw:"Hunts the Void."}],
+["vcarlysle","Vanessa Carlysle",null,["human"],[],"Alive","Wade Wilson's former fiancée.","Separated from Wade; saving her and his friends is why he fights for his universe.","None.",{dpw:"The person Wade is fighting for."}],
+["peterw","Peter",null,["human"],[],"Alive","An ordinary man who once joined X-Force.","Wade's friend and co-worker at the car dealership.","None.",{dpw:"Wade's friend."}],
+["colossus","Piotr Rasputin","Colossus",["mutant"],["xmen"],"Alive","A steel-skinned X-Man in Wade's universe.","One of the friends at Wade's birthday party.","Organic steel body.",{dpw:"One of Wade's friends."}],
+["negasonic","Negasonic Teenage Warhead",null,["mutant"],["xmen"],"Alive","A young X-Man in Wade's universe.","One of Wade's friends, with her partner Yukio.","Explosive energy.",{dpw:"One of Wade's friends."}],
+["yukio","Yukio",null,["mutant"],["xmen"],"Alive","A young X-Man in Wade's universe.","One of Wade's friends.","Electricity.",{dpw:"One of Wade's friends."}],
+["dopinder","Dopinder",null,["human"],[],"Alive","A taxi driver.","One of Wade's friends.","Driving.",{dpw:"One of Wade's friends."}],
+["blindal","Blind Al",null,["human"],[],"Alive","Wade's blind roommate.","One of Wade's friends.","Sharp tongue.",{dpw:"Wade's roommate."}],
 // Agents of S.H.I.E.L.D.
 ["bobbi","Bobbi Morse","Mockingbird",["human"],["shield"],"Alive; disavowed","A S.H.I.E.L.D. agent undercover in HYDRA.","Disavowed with Lance Hunter after a mission in Russia.","Battle staves.",{aos2:"Undercover agent.",aos3:"Disavowed."}],
 ["lhunter","Lance Hunter",null,["human"],["shield"],"Alive; disavowed","A British mercenary and Bobbi's ex-husband.","Joined Coulson's team; later returned to rescue Fitz.","Mercenary.",{aos2:"Joins the team.",aos3:"Disavowed.",aos5:"Breaks Fitz out."}],

@@ -372,3 +372,6 @@ exports.relations.push(
 ["fisk","vanessa","romance","Spouses"],["matt","heather","romance","Partner"],["frank","curtis","ally","Friends"],["frank","gnucci","enemy","Killed her son"],["simon","kovak","ally","Director"],["trevor","cleary","enemy","Handler"],
 ["riri","natalie","ally","Best friend"],["riri","zeke","ally","Ally turned enemy"],["reed","franklin","family","Son"],["sue","franklin","family","Son"],["quill","kraglin","ally","Crewmates"],["thor","love","family","Adopted daughter"],["gorr","love","family","Daughter"],
 ["daisy","trip","ally","Teammates"],["bobbi","lhunter","romance","Ex-spouses"],["coulson","deathlok","ally","Ally"],["gert","chase","romance","Love"],["nico","lefay","enemy","Enemy"],["peter","jjj","enemy","Hounded by"]);
+
+exports.relations.push(["deadpool","vcarlysle","romance","Former fiancée"],["deadpool","peterw","ally","Friends"],["logan","sabretooth","enemy","Old enemy"],["cassandra","pyro","enemy","Lieutenant; killed him"],["paradox","pyro","ally","Secret employer"],["cassandra","juggernaut","ally","Enforcer"],["cassandra","alioth","enemy","Kept at bay"],["sylvie","alioth","enemy","Enchanted it"],["negasonic","yukio","romance","Partners"]);
+exports.assoc.push(["p-voidplace","c-alioth","Guardian"],["o-tva","p-voidplace","Dumps pruned things here"]);
