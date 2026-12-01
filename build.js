@@ -1,0 +1,30 @@
+const fs = require('fs');
+const T = require('./data/titles.js');
+const C = [...require('./data/chars1.js'), ...require('./data/chars2.js')];
+const E = require('./data/enrich.js');
+const M = require('./data/misc.js');
+const err = [];
+const titles = T.map(([id, n, kind, rel, phase, year, u, syn]) => ({ id, n, kind, rel, phase, year, u, syn }));
+const tId = new Set(titles.map(t => t.id));
+const cId = new Set();
+for (const c of C) { if (cId.has(c.id)) err.push('dup char ' + c.id); cId.add(c.id); Object.assign(c, E[c.id] || {}); }
+delete C.homes;
+for (const [k,u] of Object.entries(E.homes)) { if(!cId.has(k)) err.push('home '+k); C.find(c=>c.id===k).home=u; }
+for (const k of Object.keys(E)) if (k!=='homes' && !cId.has(k)) err.push('enrich unknown ' + k);
+const sp = new Set(M.species.map(s => s[0])), og = new Set(M.orgs.map(o => o[0])), un = new Set(M.universes.map(u => u[0]));
+for (const t of titles) if (!un.has(t.u)) err.push('title univ ' + t.id);
+for (const c of C) {
+  c.sp.forEach(s => sp.has(s) || err.push(`sp ${c.id} ${s}`));
+  c.aff.forEach(s => og.has(s) || err.push(`aff ${c.id} ${s}`));
+  Object.keys(c.ap).forEach(s => tId.has(s) || err.push(`ap ${c.id} ${s}`));
+  (c.vr || []).forEach(v => { un.has(v[0]) || err.push(`vr u ${c.id} ${v[0]}`); v[3].forEach(s => tId.has(s) || err.push(`vr t ${c.id} ${s}`)); });
+}
+for (const e of M.events) { e[3].forEach(s => tId.has(s) || err.push(`ev t ${e[0]} ${s}`)); e[4].forEach(s => cId.has(s) || err.push(`ev c ${e[0]} ${s}`)); un.has(e[6]) || err.push('ev u ' + e[0]); }
+for (const i of M.items) { i[3].forEach(s => tId.has(s) || err.push(`it t ${i[0]} ${s}`)); i[4].forEach(s => cId.has(s) || err.push(`it c ${i[0]} ${s}`)); }
+const evId=new Set(M.events.map(e=>e[0]));
+for (const p of M.places) { un.has(p[2])||err.push('pl u '+p[0]); p[5].forEach(s=>tId.has(s)||err.push(`pl t ${p[0]} ${s}`)); p[6].forEach(s=>evId.has(s)||err.push(`pl e ${p[0]} ${s}`)); }
+for (const r of M.relations) [r[0], r[1]].forEach(s => cId.has(s) || err.push('rel ' + s));
+if (err.length) { console.error(err.join('\n')); process.exit(1); }
+const out = { titles, chars: C, species: M.species, orgs: M.orgs, universes: M.universes, events: M.events, items: M.items, relations: M.relations, places: M.places };
+fs.writeFileSync('site/data.json', JSON.stringify(out));
+console.log('titles', titles.length, 'chars', C.length, 'events', M.events.length, 'bytes', fs.statSync('site/data.json').size);
