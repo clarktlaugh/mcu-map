@@ -5,125 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCU Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a field archivist's console for the MCU: confident, cinematic, no fan-site clutter.
-   IDEA: a star chart of the saga: every film, hero, team and reality is a body in one 3D space, with a filmstrip timeline under it.
-   PICTURE: the live 3D graph fills the screen; panels float over it like instrument glass.
-   COLOUR and TYPE: deep space ink, Marvel red as the dominant mark, bone white for people, gold for events. Barlow Condensed for titles, Barlow for reading.
-   LAYOUT: top bar, left filter glass, right dossier, bottom filmstrip; on phones the dossier and filters become sheets. */
-:root{color-scheme:dark;--bg:#0b0a0f;--glass:rgba(20,18,26,.86);--line:#2c2833;--ink:#efe9df;--dim:#a39caa;--red:#ff3b3f;--gold:#f5c542;--r:10px}
+/* VOICE: a S.H.I.E.L.D.-grade holotable readout: calm, precise, luminous.
+   IDEA: the saga projected as a hologram over a dark lab bench: glowing wire-edged solids on a polar grid, HUD glass around it.
+   PICTURE: the live 3D graph fills the stage; scanlines and a sweeping light pass over it.
+   COLOUR and TYPE: abyssal blue-black ground, holo cyan as the dominant light, alert red for titles, amber for events. Rajdhani for HUD text, Share Tech Mono for readouts, Barlow for reading.
+   LAYOUT: top command bar, left filter glass, right dossier, bottom filmstrip; on phones the dossier and filters become sheets. */
+:root{color-scheme:dark;--bg:#02070c;--glass:rgba(4,20,30,.7);--line:rgba(90,220,255,.28);--line2:rgba(90,220,255,.6);--ink:#d9f6ff;--dim:#7fb3c4;--cy:#4fe3ff;--red:#ff5a5f;--gold:#ffc857;--r:4px;--glow:0 0 12px rgba(79,227,255,.35)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0;line-height:1.05}
+:focus-visible{outline:1px solid var(--cy);outline-offset:2px;box-shadow:var(--glow)}
+h1,h2,h3{font-family:Rajdhani,"Barlow Condensed",sans-serif;margin:0;line-height:1.05}
+.mono{font-family:"Share Tech Mono",ui-monospace,monospace}
 #app{position:fixed;inset:0;display:grid;grid-template-rows:56px 1fr auto}
-#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1c1016 0,#0b0a0f 65%)}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(0,120,170,.28) 0,rgba(0,40,70,.18) 35%,transparent 70%),linear-gradient(rgba(79,227,255,.045) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(79,227,255,.045) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(150,235,255,.035) 0 1px,transparent 1px 3px)}
+#stage::after{content:"";position:absolute;left:0;right:0;height:140px;top:-140px;pointer-events:none;z-index:3;background:linear-gradient(transparent,rgba(79,227,255,.07),transparent);animation:sweep 9s linear infinite}
+@keyframes sweep{to{top:100%}}
 #graph{position:absolute;inset:0}
-#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.lb{position:absolute;left:0;top:0;font:600 12px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;text-shadow:0 0 4px #000,0 0 2px #000;transform-origin:0 0;will-change:transform}
-.lb.t{color:#ffb3b4;font-size:13px}.lb.big{font-size:15px;color:#fff}
-header{display:flex;align-items:center;gap:10px;padding:0 12px;background:#0f0d13;border-bottom:1px solid var(--line);z-index:5}
-.brand{display:flex;align-items:baseline;gap:8px;flex:none}
-.brand h1{font-size:26px;font-weight:700;letter-spacing:.01em}
-.brand h1 b{color:var(--red)}
-.brand span{color:var(--dim);font-size:13px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.lb{position:absolute;left:0;top:0;font:13px/1.1 "Share Tech Mono",monospace;color:#bff4ff;white-space:nowrap;text-shadow:0 0 6px rgba(79,227,255,.9),0 0 2px #000;transform-origin:0 0;will-change:transform}
+.lb.t{color:#ffc2c4;text-shadow:0 0 6px rgba(255,90,95,.8),0 0 2px #000}.lb.big{font-size:16px;color:#fff}
+header{display:flex;align-items:center;gap:10px;padding:0 12px;background:linear-gradient(rgba(4,24,36,.95),rgba(2,12,20,.95));border-bottom:1px solid var(--line);box-shadow:0 1px 18px rgba(0,180,255,.12);z-index:5}
+.brand{display:flex;align-items:baseline;gap:10px;flex:none}
+.brand h1{font-size:27px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-shadow:var(--glow)}
+.brand h1 b{color:var(--cy)}
+.brand span{color:var(--dim);font:12px "Share Tech Mono",monospace;letter-spacing:.06em}
 .search{position:relative;flex:1;max-width:440px}
-.search input{width:100%;height:40px;border-radius:20px;border:1px solid var(--line);background:#17141c;padding:0 14px 0 36px;font-size:16px}
-.search svg{position:absolute;left:12px;top:12px;opacity:.6}
-.results{position:absolute;top:44px;left:0;right:0;background:#17141c;border:1px solid var(--line);border-radius:var(--r);max-height:60vh;overflow:auto;display:none;z-index:20;box-shadow:0 12px 30px #000a}
+.search input{width:100%;height:40px;border-radius:var(--r);border:1px solid var(--line);background:rgba(4,26,38,.8);padding:0 14px 0 36px;font-size:16px;color:var(--ink)}
+.search input::placeholder{color:#5f93a5}
+.search input:focus{border-color:var(--cy);box-shadow:var(--glow)}
+.search svg{position:absolute;left:12px;top:12px;opacity:.8}
+.search svg *{stroke:var(--cy)}
+.results{position:absolute;top:44px;left:0;right:0;background:rgba(3,18,28,.96);border:1px solid var(--line2);border-radius:var(--r);max-height:60vh;overflow:auto;display:none;z-index:20;box-shadow:0 0 30px rgba(0,180,255,.2)}
 .results.on{display:block}
 .res{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 12px;min-height:44px}
-.res:hover,.res.act{background:#241f2b}
+.res:hover,.res.act{background:rgba(79,227,255,.12)}
 .res i{width:10px;height:10px;border-radius:50%;flex:none}
-.res small{color:var(--dim);margin-left:auto;font-size:12px;white-space:nowrap}
-.hbtn{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#17141c;display:flex;align-items:center;gap:6px;flex:none;font-weight:600;font-size:14px}
-.hbtn.on{background:var(--red);border-color:var(--red);color:#fff}
-.seg{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;flex:none}
-.seg button{border:0;background:#17141c;height:38px;padding:0 13px;font-weight:600;font-size:14px}
-.seg button.on{background:var(--ink);color:#111}
+.res small{color:var(--dim);margin-left:auto;font:12px "Share Tech Mono",monospace;white-space:nowrap}
+.hbtn{height:40px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line);background:rgba(4,26,38,.7);display:flex;align-items:center;gap:6px;flex:none;font:600 15px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hbtn:hover{border-color:var(--cy);box-shadow:var(--glow)}
+.hbtn.on{background:rgba(79,227,255,.2);border-color:var(--cy);color:#fff;box-shadow:var(--glow)}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;flex:none}
+.seg button{border:0;border-right:1px solid var(--line);background:rgba(4,26,38,.7);height:38px;padding:0 13px;font:600 15px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:rgba(79,227,255,.22);color:#fff;text-shadow:var(--glow);box-shadow:inset 0 -2px 0 var(--cy)}
 .spacer{flex:1}
-.panel{position:absolute;top:12px;bottom:12px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;overflow:auto;z-index:4}
-#filters{left:12px;width:272px;padding:14px}
+#layoutSeg2{display:grid;grid-template-columns:1fr 1fr}#layoutSeg2 button{border-bottom:1px solid var(--line)}
+@media (max-width:1500px){.brand span{display:none}}
+.panel{position:absolute;top:12px;bottom:12px;background:var(--glass);backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);border:1px solid var(--line);border-radius:var(--r);overflow:auto;z-index:4;box-shadow:0 0 30px rgba(0,170,255,.12),inset 0 0 40px rgba(0,170,255,.06)}
+.hud{--k:14px;background:linear-gradient(var(--cy),var(--cy)) 0 0/var(--k) 2px,linear-gradient(var(--cy),var(--cy)) 0 0/2px var(--k),linear-gradient(var(--cy),var(--cy)) 100% 0/var(--k) 2px,linear-gradient(var(--cy),var(--cy)) 100% 0/2px var(--k),linear-gradient(var(--cy),var(--cy)) 0 100%/var(--k) 2px,linear-gradient(var(--cy),var(--cy)) 0 100%/2px var(--k),linear-gradient(var(--cy),var(--cy)) 100% 100%/var(--k) 2px,linear-gradient(var(--cy),var(--cy)) 100% 100%/2px var(--k),var(--glass);background-repeat:no-repeat}
+#filters{left:12px;width:272px;padding:14px;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s,visibility 0s}
+#filters.shut{transform:translateX(calc(-100% - 16px));opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s,visibility 0s .32s}
+#fhandle{position:absolute;top:50%;left:290px;transform:translateY(-50%);z-index:4;width:26px;height:116px;border:1px solid var(--line2);border-left:0;border-radius:0 var(--r) var(--r) 0;background:rgba(4,26,38,.85);color:var(--cy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0;box-shadow:var(--glow);transition:left .32s cubic-bezier(.2,.8,.2,1)}
+#fhandle span{writing-mode:vertical-rl;transform:rotate(180deg);font:11px "Share Tech Mono",monospace;letter-spacing:.18em}
+#fhandle:hover{background:rgba(79,227,255,.18)}
+body.fshut #fhandle{left:0}
+body.fshut #hudread{left:40px}
 #detail{right:12px;width:min(400px,40vw);padding:0;display:none}
-#detail.on{display:block}
-.fx h3{font-size:13px;color:var(--dim);font-family:Barlow,sans-serif;font-weight:600;margin:14px 0 6px}
+#detail.on{display:block;animation:hin .35s ease-out}
+@keyframes hin{from{opacity:0;transform:translateX(14px);filter:brightness(2)}}
+.fx h3{font:600 13px "Share Tech Mono",monospace;color:var(--cy);letter-spacing:.1em;text-transform:uppercase;margin:16px 0 7px;display:flex;align-items:center;gap:8px}
+.fx h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 .fx h3:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.tg{border:1px solid var(--line);background:#1b1820;border-radius:16px;padding:5px 11px;font-size:13px;display:flex;align-items:center;gap:6px;min-height:32px}
+.tg{border:1px solid var(--line);background:rgba(79,227,255,.06);border-radius:var(--r);padding:5px 10px;font:600 14px Rajdhani,sans-serif;letter-spacing:.03em;display:flex;align-items:center;gap:6px;min-height:32px}
+.tg:hover{border-color:var(--cy)}
 .tg i{width:9px;height:9px;border-radius:50%}
-.gl{width:12px;height:12px;flex:none;display:inline-block;vertical-align:-1px}
-.tg.off{opacity:.38}
+.gl{width:12px;height:12px;flex:none;display:inline-block;vertical-align:-1px;filter:drop-shadow(0 0 3px currentColor)}
+.tg.off{opacity:.35;filter:grayscale(.6)}
 .tg small{color:var(--dim)}
-select.sel{width:100%;height:40px;border-radius:8px;background:#1b1820;border:1px solid var(--line);padding:0 10px;font-size:15px}
-.legend{display:grid;gap:4px;font-size:13px;margin-top:6px}
+select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38,.85);border:1px solid var(--line);padding:0 10px;font:600 16px Rajdhani,sans-serif;color:var(--ink)}
+.legend{display:grid;gap:4px;font-size:13px;margin-top:8px}
 .legend div{display:flex;align-items:center;gap:8px}
-.legend i{width:10px;height:10px;border-radius:50%;flex:none}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 6px currentColor}
 .legend span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.reset{margin-top:14px;width:100%;height:40px;border-radius:8px;border:1px solid var(--line);background:none}
-.dhead{position:sticky;top:0;background:linear-gradient(#1a161f,#1a161fee);padding:14px 16px 12px;border-bottom:1px solid var(--line);z-index:1}
+.legend small{font-family:"Share Tech Mono",monospace}
+.reset{margin-top:14px;width:100%;height:40px;border-radius:var(--r);border:1px solid var(--line);background:none;font:600 15px Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.reset:hover{border-color:var(--red);color:#fff;box-shadow:0 0 12px rgba(255,90,95,.35)}
+.dhead{position:sticky;top:0;background:linear-gradient(rgba(4,26,38,.97),rgba(4,22,32,.92));padding:14px 16px 12px;border-bottom:1px solid var(--line);z-index:1}
+.dhead::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--cy),transparent);box-shadow:var(--glow)}
 .dtop{display:flex;gap:6px;margin-bottom:8px}
-.ib{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#221e28;display:grid;place-items:center;font-size:16px;line-height:1}
-.kind{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);font-weight:600}
+.ib{width:36px;height:36px;border-radius:var(--r);border:1px solid var(--line);background:rgba(79,227,255,.07);display:grid;place-items:center;font-size:16px;line-height:1;color:var(--cy)}
+.ib:hover{border-color:var(--cy);box-shadow:var(--glow)}
+.kind{display:inline-flex;align-items:center;gap:6px;font:12px "Share Tech Mono",monospace;color:var(--cy);letter-spacing:.1em;text-transform:uppercase}
 .kind i{width:9px;height:9px;border-radius:50%}
-.dhead h2{font-size:30px;margin-top:4px;text-wrap:balance}
-.dhead .al{color:var(--gold);font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:600}
-.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--dim);margin-top:6px}
+.dhead h2{font-size:34px;font-weight:700;margin-top:4px;text-wrap:balance;letter-spacing:.02em;text-shadow:0 0 14px rgba(79,227,255,.35)}
+.dhead .al{color:var(--gold);font:600 19px Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 8px rgba(255,200,87,.4)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font:12px "Share Tech Mono",monospace;color:var(--dim);margin-top:6px}
 .dbody{padding:4px 16px 18px}
-.dbody h4{font:600 12px Barlow,sans-serif;color:var(--red);margin:16px 0 6px;letter-spacing:.04em}
-.dbody p{margin:0 0 8px;font-size:15px}
-.chip{border:1px solid var(--line);background:#221e28;border-radius:14px;padding:4px 10px;font-size:13px;display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.dbody h4{font:12px "Share Tech Mono",monospace;color:var(--cy);margin:18px 0 7px;letter-spacing:.12em;display:flex;gap:8px;align-items:center}
+.dbody h4::before{content:"▸"}
+.dbody h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.dbody p{margin:0 0 8px;font-size:15px;color:#cfeefa}
+.chip{border:1px solid var(--line);background:rgba(79,227,255,.07);border-radius:var(--r);padding:4px 10px;font:600 14px Rajdhani,sans-serif;display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.chip:hover{border-color:var(--cy);box-shadow:var(--glow);color:#fff}
 .chip i{width:8px;height:8px;border-radius:50%}
-.row{display:block;width:100%;text-align:left;border:0;border-top:1px solid #2a2630;background:none;padding:9px 0}
-.row:hover b{color:var(--gold)}
-.row b{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:600;display:flex;gap:8px;align-items:center}
-.row b small{font-family:Barlow;font-weight:500;color:var(--dim);font-size:12px;margin-left:auto;white-space:nowrap}
-.row span{display:block;font-size:14px;color:#cfc8d4}
-.vr{border-left:3px solid #ff9f1c;padding:6px 0 6px 10px;margin:6px 0;background:#ff9f1c0d}
-.vr b{font-family:"Barlow Condensed",sans-serif;font-size:16px}
-.vr p{font-size:14px;margin:2px 0 6px!important;color:#cfc8d4}
+.row{display:block;width:100%;text-align:left;border:0;border-top:1px solid rgba(90,220,255,.14);background:none;padding:9px 0}
+.row:hover{background:linear-gradient(90deg,rgba(79,227,255,.1),transparent)}
+.row:hover b{color:#fff;text-shadow:var(--glow)}
+.row b{font:700 18px Rajdhani,sans-serif;letter-spacing:.02em;display:flex;gap:8px;align-items:center}
+.row b small{font:12px "Share Tech Mono",monospace;color:var(--dim);margin-left:auto;white-space:nowrap}
+.row span{display:block;font-size:14px;color:#aed6e3}
+.vr{border-left:2px solid var(--cy);padding:6px 0 6px 10px;margin:6px 0;background:linear-gradient(90deg,rgba(79,227,255,.09),transparent)}
+.vr b{font:700 17px Rajdhani,sans-serif}
+.vr p{font-size:14px;margin:2px 0 6px!important;color:#aed6e3}
 .path{display:grid;gap:2px}
-.path .lk{font-size:12px;color:var(--gold);padding-left:14px}
-#strip{background:#0f0d13;border-top:1px solid var(--line);z-index:5}
+.path .lk{font:12px "Share Tech Mono",monospace;color:var(--gold);padding-left:14px}
+#strip{background:linear-gradient(rgba(2,14,22,.96),rgba(2,10,16,.98));border-top:1px solid var(--line);box-shadow:0 -1px 18px rgba(0,180,255,.1);z-index:5}
 .sbar{display:flex;align-items:center;gap:10px;padding:6px 12px 0}
-.sbar h3{font-size:15px;color:var(--dim);font-weight:600}
-.sbar .seg button{height:30px;font-size:13px;padding:0 11px}
-.tl{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
-.tile{flex:none;width:126px;height:74px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;background:#17141c;padding:5px 8px;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between}
-.tile b{font:600 14px/1.1 "Barlow Condensed",sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tile small{font-size:11px;color:var(--dim);white-space:nowrap}
-.tile.ev{width:110px;background:#1c1810;border-top-color:var(--gold);border-style:dashed solid solid}
-.tile.dim{opacity:.28}
-.tile.on{background:#2a1416;border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
-.tile.ev.on{background:#2a2410;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-.yr{flex:none;align-self:stretch;writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px "Barlow Condensed",sans-serif;color:var(--gold);text-align:center;padding:0 2px}
-#pathbox{position:absolute;top:64px;left:50%;transform:translateX(-50%);width:min(520px,94vw);background:#17141c;border:1px solid var(--line);border-radius:12px;padding:12px;z-index:21;display:none;box-shadow:0 14px 40px #000c}
+.sbar h3{font:13px "Share Tech Mono",monospace;color:var(--cy);letter-spacing:.12em;text-transform:uppercase}
+.sbar .seg button{height:30px;font-size:14px;padding:0 11px}
+#stripNote{font:11px "Share Tech Mono",monospace!important}
+.tl{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.tile{flex:none;width:126px;height:74px;border:1px solid var(--line);border-top:2px solid var(--c);border-radius:var(--r);background:linear-gradient(rgba(79,227,255,.07),rgba(79,227,255,.02));padding:5px 8px;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 8px 14px -12px var(--c)}
+.tile:hover{border-color:var(--cy)}
+.tile b{font:700 15px/1.05 Rajdhani,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile small{font:11px "Share Tech Mono",monospace;color:var(--dim);white-space:nowrap}
+.tile.ev{width:110px;--c:var(--gold);border-style:dashed solid solid}
+.tile.dim{opacity:.25}
+.tile.on{background:rgba(255,90,95,.14);border-color:var(--red);box-shadow:0 0 14px rgba(255,90,95,.35),inset 0 0 0 1px var(--red)}
+.tile.ev.on{background:rgba(255,200,87,.12);border-color:var(--gold);box-shadow:0 0 14px rgba(255,200,87,.35),inset 0 0 0 1px var(--gold)}
+.yr{flex:none;align-self:stretch;writing-mode:vertical-rl;transform:rotate(180deg);font:13px "Share Tech Mono",monospace;color:var(--cy);text-align:center;padding:0 2px;text-shadow:var(--glow)}
+#pathbox{position:absolute;top:64px;left:50%;transform:translateX(-50%);width:min(520px,94vw);padding:14px;z-index:21;display:none;border:1px solid var(--line2);border-radius:var(--r);box-shadow:0 0 40px rgba(0,180,255,.25)}
 #pathbox.on{display:block}
-#pathbox p{margin:0 0 8px;font-size:14px;color:var(--dim)}
+#pathbox p{margin:0 0 10px;font:13px "Share Tech Mono",monospace;color:var(--cy);letter-spacing:.06em}
 .pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .pb .search{max-width:none}
-#loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:30;background:var(--bg)}
-#loading h2{font-size:42px}#loading h2 b{color:var(--red)}
-#loading p{color:var(--dim)}
-.tip{background:#17141cee;border:1px solid var(--line);padding:5px 9px;border-radius:8px;font:13px Barlow,sans-serif}
-.note{font-size:12px;color:var(--dim);margin-top:12px}
+#hudread{position:absolute;left:300px;bottom:12px;z-index:4;font:11px/1.5 "Share Tech Mono",monospace;color:var(--dim);letter-spacing:.08em;pointer-events:none;text-shadow:0 0 4px #000}
+#hudread b{color:var(--cy);font-weight:400}
+#loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:30;background:radial-gradient(circle,rgba(0,120,170,.25),var(--bg) 60%)}
+#loading h2{font-size:46px;letter-spacing:.16em;text-shadow:var(--glow)}#loading h2 b{color:var(--cy)}
+#loading p{font:14px "Share Tech Mono",monospace;color:var(--cy);letter-spacing:.1em}
+.ring{width:90px;height:90px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--cy);box-shadow:var(--glow);animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tip{background:rgba(3,18,28,.95);border:1px solid var(--line2);padding:5px 9px;border-radius:var(--r);font:13px "Share Tech Mono",monospace;box-shadow:var(--glow)}
+.note{font:12px/1.5 "Share Tech Mono",monospace;color:var(--dim);margin-top:12px}
 .mob{display:none}
-@media (max-width:900px){#filters{display:none}#filters.on{display:block}}
+@media (max-width:900px){#hudread{left:40px}}
 @media (max-width:760px){
- header{gap:6px;padding:0 8px}.brand span,.dsk{display:none}.brand h1{font-size:22px}.mob{display:flex}
+ header{gap:6px;padding:0 8px}.brand span,.dsk,#hudread,#fhandle{display:none}.brand h1{font-size:21px;letter-spacing:.08em}.mob{display:flex}
  .hbtn{padding:0 11px}
  #filters{left:8px;right:8px;width:auto;top:8px;bottom:8px}
- #detail{left:0;right:0;bottom:0;top:auto;width:auto;max-height:62%;border-radius:16px 16px 0 0}
- .dhead h2{font-size:26px}
+ #detail{left:0;right:0;bottom:0;top:auto;width:auto;max-height:52%}#detail.full{max-height:88%}
+ .dhead h2{font-size:28px}
  .tile{width:108px;height:68px}.tile.ev{width:96px}
  .sbar h3,#stripNote{display:none}
  body.sheet #strip{display:none}
- #detail{max-height:52%}#detail.full{max-height:88%}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}#stage::after,.ring,#detail.on{animation:none}}
 </style>
 </head>
 <body>
@@ -137,8 +172,8 @@ select.sel{width:100%;height:40px;border-radius:8px;background:#1b1820;border:1p
  </header>
  <div id="stage">
   <div id="graph"></div><div id="labels"></div>
-  <div id="loading"><div><h2>MCU <b>Atlas</b></h2><p id="lmsg">Loading the 3D engine…</p></div></div>
-  <aside class="panel fx" id="filters" aria-label="Filters">
+  <div id="loading"><div><div class="ring"></div><h2>MCU <b>ATLAS</b></h2><p id="lmsg">INITIALIZING HOLOGRAPHIC ENGINE…</p></div></div><div id="hudread"></div><button id="fhandle" aria-label="Show or hide filters" aria-controls="filters"><b id="fchev">‹</b><span>FILTERS</span></button>
+  <aside class="panel fx hud" id="filters" aria-label="Filters">
    <div class="mob" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="font-size:24px">Filters & views</h2><button class="ib" id="fclose" aria-label="Close">✕</button></div>
    <div class="mob" style="flex-direction:column"><h3>Layout</h3><div class="seg" id="layoutSeg2" style="margin-bottom:4px"><button data-l="network" class="on">Network</button><button data-l="timeline">Timeline</button><button data-l="clusters">Clusters</button><button data-l="realities">Realities</button></div></div>
    <h3>Show</h3><div class="chips" id="typeChips"></div>
@@ -152,8 +187,8 @@ select.sel{width:100%;height:40px;border-radius:8px;background:#1b1820;border:1p
    <button class="reset" id="reset">Reset view</button>
    <p class="note">Drag to orbit, scroll or pinch to zoom, tap any point for its dossier. Realities puts each universe in its own bubble, with places grouped into Earth, Cosmos and Realms. Shapes: cube = title, sphere = character, wire sphere = variant, diamond = event, hexagon = team, pyramid = species, gem = artifact, pin = place, ring = universe. In-universe years are approximate; the 2026 titles released after mid-2026 have shorter write-ups.</p>
   </aside>
-  <aside class="panel" id="detail" aria-live="polite"></aside>
-  <div id="pathbox"><p>Find how two things in the saga connect.</p><div class="pb"><div class="search" id="s2"><input id="pa" placeholder="From…" autocomplete="off"><div class="results" id="par"></div></div><div class="search" id="s3"><input id="pb" placeholder="To…" autocomplete="off"><div class="results" id="pbr"></div></div></div></div>
+  <aside class="panel hud" id="detail" aria-live="polite"></aside>
+  <div id="pathbox" class="hud"><p>Find how two things in the saga connect.</p><div class="pb"><div class="search" id="s2"><input id="pa" placeholder="From…" autocomplete="off"><div class="results" id="par"></div></div><div class="search" id="s3"><input id="pb" placeholder="To…" autocomplete="off"><div class="results" id="pbr"></div></div></div></div>
  </div>
  <section id="strip" aria-label="Timeline">
   <div class="sbar"><h3>Timeline</h3><div class="seg" id="orderSeg"><button data-o="chrono" class="on">In-universe</button><button data-o="release">Release order</button></div><span class="spacer"></span><small style="color:var(--dim);font-size:12px" id="stripNote"></small></div>
@@ -165,7 +200,7 @@ select.sel{width:100%;height:40px;border-radius:8px;background:#1b1820;border:1p
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYPES={t:['Titles','#ff3b3f'],c:['Characters','#efe9df'],v:['Variants','#ffc078'],ev:['Events','#f5c542'],o:['Teams & orgs','#4cc9f0'],s:['Species','#7bd88f'],i:['Artifacts','#c77dff'],p:['Places','#2ec4b6'],u:['Universes','#ff9f1c']};
+const TYPES={t:['Titles','#ff5a5f'],c:['Characters','#c9f6ff'],v:['Variants','#7af0ff'],ev:['Events','#ffc857'],o:['Teams & orgs','#3fa9ff'],s:['Species','#4dffb8'],i:['Artifacts','#c58bff'],p:['Places','#00e5c7'],u:['Universes','#ff9f40']};
 const GLY={t:'<rect x="2" y="2" width="8" height="8" rx="1"/>',c:'<circle cx="6" cy="6" r="5"/>',v:'<circle cx="6" cy="6" r="4.3" fill="none" stroke="C" stroke-width="1.6" stroke-dasharray="2 1.4"/>',ev:'<path d="M6 0L11 6L6 12L1 6Z"/>',o:'<path d="M6 .5L10.8 3.2V8.8L6 11.5L1.2 8.8V3.2Z"/>',s:'<path d="M6 1L11.5 11H.5Z"/>',i:'<path d="M3 1H9L11.5 4.2L6 11.5L.5 4.2Z"/>',p:'<path d="M6 11.8L1.6 5.2A4.6 4.6 0 1 1 10.4 5.2Z"/>',u:'<circle cx="6" cy="6" r="4.2" fill="none" stroke="C" stroke-width="2.4"/>'};
 const glyph=(t,c)=>`<svg class="gl" viewBox="0 0 12 12" fill="${c}" aria-hidden="true">${GLY[t].replace(/"C"/g,'"'+c+'"')}</svg>`;
 const ONE={t:'Title',c:'Character',v:'Variant',ev:'Event',o:'Organization',s:'Species',i:'Artifact',p:'Place',u:'Universe'};
@@ -180,9 +215,9 @@ const st={types:new Set(Object.keys(TYPES)),links:new Set(Object.keys(LINKS)),ph
 async function load(){
  const lm=$('#lmsg');
  if(!window.ForceGraph3D){lm.textContent='The 3D engine could not load. Check your connection and reload.';return}
- lm.textContent='Loading the saga…';
+ lm.textContent='ACCESSING ARCHIVE…';
  const r=await fetch('data.json');const rd=r.body.getReader();let got=0,parts=[];
- for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;lm.textContent=`Loading the saga… ${(got/1024).toFixed(0)} KB`}
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;lm.textContent=`DOWNLOADING ARCHIVE… ${(got/1024).toFixed(0)} KB`}
  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
  D=JSON.parse(new TextDecoder().decode(buf));build();init();
 }
@@ -282,7 +317,7 @@ function linkColor(l){
  const a=lid(l.source),b=lid(l.target);
  if(st.path){return st.path.links.has(l)?'#f5c542':'rgba(120,110,130,.05)'}
  if(st.sel){return a===st.sel||b===st.sel?({rel:'#ff8fab',mv:'#ff9f1c',loc:'#2ec4b6',ev:'#f5c542',aff:'#4cc9f0',sp:'#7bd88f',it:'#c77dff'}[l.cat]||'#ffd0d1'):'rgba(120,110,130,.04)'}
- return l.cat==='mv'?'rgba(255,159,28,.35)':l.cat==='loc'?'rgba(46,196,182,.22)':l.cat==='rel'?'rgba(255,143,171,.35)':'rgba(200,190,210,.16)';
+ return l.cat==='mv'?'rgba(122,240,255,.32)':l.cat==='loc'?'rgba(0,229,199,.2)':l.cat==='rel'?'rgba(255,143,171,.3)':'rgba(79,200,255,.13)';
 }
 /* ---------- layout forces ---------- */
 let tgt=[];
@@ -305,7 +340,7 @@ function applyLayout(){
   keys.forEach((k,i)=>{const y=1-(i+.5)/keys.length*2,r=Math.sqrt(1-y*y),th=i*2.39996;ctr[k]=[Math.cos(th)*r*R,y*R,Math.sin(th)*r*R]});
   nodes.forEach(n=>{const c=ctr[ckey(n)];if(!c)return;if(N[ckey(n)]===n){n.fx=c[0];n.fy=c[1];n.fz=c[2]}else{[n.tx,n.ty,n.tz]=c;n.tk=.09}});
  }else if(st.layout==='realities'){realities()}
- shells();
+ shells();placeGrid();hud();
  G.d3Force('charge').strength(st.layout==='network'?-55:st.layout==='realities'?-24:-30);
  G.d3ReheatSimulation();
  if(st.layout==='timeline'){const w=seq().length*30;G.cameraPosition({x:0,y:120,z:w*(mobile()?1.6:.9)},{x:0,y:120,z:0},reduce?0:1200)}
@@ -334,15 +369,30 @@ function buildGeos(){
  GEO.u=mkGeo(tr);
 }
 function makeObj(n){
- const mat=new K.Mat({color:baseColor(n),transparent:true,opacity:.95,side:2,wireframe:n.type==='v'});
- const m=new K.Mesh(GEO[n.type],mat);m.scale.setScalar(Math.cbrt(n.val)*4*SC[n.type]);
+ const col=baseColor(n),mat=new K.Mat({color:col,emissive:col,emissiveIntensity:.45,transparent:true,opacity:.85,side:2,wireframe:n.type==='v'});
+ const m=new K.Mesh(GEO[n.type],mat);
+ if(!'cvu'.includes(n.type)){const w=new K.Mat({color:'#c8f7ff',emissive:'#c8f7ff',emissiveIntensity:.8,wireframe:true,transparent:true,opacity:.5,depthWrite:false});const e=new K.Mesh(GEO[n.type],w);e.scale.setScalar(1.03);m.add(e);n.__wmat=w}m.scale.setScalar(Math.cbrt(n.val)*4*SC[n.type]);
  if(n.type==='t')m.rotation.set(.45,.6,0);if(n.type==='u')m.rotation.set(1.15,0,.25);if(n.type==='o')m.rotation.set(1.1,0,.2);if(n.type==='s')m.rotation.set(.3,.4,0);
  n.__mat=mat;return m;
 }
-function paint(){if(!K)return;const f=focus();nodes.forEach(n=>{const m=n.__mat;if(!m)return;const dim=f&&!f.has(n.id);m.color.set(baseColor(n));m.opacity=dim?.1:n.type==='v'?.85:.95;m.depthWrite=!dim})}
+function paint(){if(!K)return;const f=focus();nodes.forEach(n=>{const m=n.__mat;if(!m)return;const dim=f&&!f.has(n.id),c=baseColor(n);m.color.set(c);m.emissive.set(c);m.emissiveIntensity=dim?.1:.45;m.opacity=dim?.08:n.type==='c'?.92:.85;m.depthWrite=!dim;if(n.__wmat)n.__wmat.opacity=dim?.03:.5})}
 function shapes(){const o=nodes.find(n=>n.__threeObj)?.__threeObj;if(!o||!o.geometry){requestAnimationFrame(shapes);return}
  const SG=o.geometry.constructor;K={Mesh:o.constructor,Sphere:SG,Mat:o.material.constructor,BG:Object.getPrototypeOf(SG.prototype).constructor,Attr:o.geometry.attributes.position.constructor};
  try{buildGeos();G.nodeThreeObject(makeObj);paint()}catch(e){console.warn('shape fallback',e);K=null}}
+let grid=null,idleT;
+function idle(){clearTimeout(idleT);if(reduce)return;idleT=setTimeout(()=>{const c=G.controls();if(c&&!st.sel&&!st.path)c.autoRotate=true},25000)}
+function holo(){
+ const c=G.controls();if(c&&!reduce){c.autoRotate=true;c.autoRotateSpeed=.35;c.addEventListener('start',()=>{c.autoRotate=false;idle()})}
+ const tryGrid=()=>{const lo=links.find(l=>l.__lineObj)?.__lineObj;if(!lo||!K){requestAnimationFrame(tryGrid);return}
+  const Line=lo.constructor,LM=lo.material.constructor,mk=pts=>{const g=new K.BG();g.setAttribute('position',new K.Attr(new Float32Array(pts),3));return new Line(g,new LM({color:'#4fe3ff',transparent:true,opacity:.13,depthWrite:false}))};
+  grid=mk([0,0,0,0,0,0]);
+  for(let r=150;r<=1500;r+=150){const pts=[];for(let i=0;i<=72;i++){const a=i/72*Math.PI*2;pts.push(Math.cos(a)*r,0,Math.sin(a)*r)}const ln=mk(pts);if(r%600===0)ln.material.opacity=.24;grid.add(ln)}
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;grid.add(mk([Math.cos(a)*150,0,Math.sin(a)*150,Math.cos(a)*1500,0,Math.sin(a)*1500]))}
+  G.scene().add(grid);placeGrid()};
+ tryGrid();
+}
+function placeGrid(){if(grid)grid.position.y=st.layout==='realities'?-(RR-60):st.layout==='clusters'?-(320+Object.keys(st.cnt||{}).length*14):st.layout==='timeline'?-380:-480}
+function hud(){const nv=st.vis.size,lv=links.filter(linkVis).length;$('#hudread').innerHTML=`NODES <b>${nv}</b> · LINKS <b>${lv}</b> · VIEW <b>${st.layout.toUpperCase()}</b> · ORDER <b>${st.order==='chrono'?'IN-UNIVERSE':'RELEASE'}</b> · COLOUR <b>${({type:'KIND',species:'SPECIES',aff:'AFFILIATION',phase:'PHASE',universe:'UNIVERSE'})[st.colorBy]}</b>`}
 let RR=900,bub={};
 const uOf=n=>n.type==='t'||n.type==='ev'||n.type==='v'||n.type==='p'?n.d.u:n.type==='c'?n.home:n.type==='u'?n.id.slice(2):null;
 function realities(){
@@ -394,7 +444,7 @@ function refresh(relayout){
  G.nodeVisibility(n=>st.vis.has(n.id)).linkVisibility(linkVis).nodeColor(nodeColor).linkColor(linkColor)
   .linkWidth(l=>st.path?.links.has(l)?2.2:st.sel&&(lid(l.source)===st.sel||lid(l.target)===st.sel)?.9:0)
   .linkDirectionalParticles(l=>st.path?.links.has(l)?3:0);
- paint();chooseLabels();renderStrip();
+ paint();chooseLabels();renderStrip();hud();
  if(relayout)applyLayout();
 }
 const softRefresh=()=>{paint();G.nodeColor(nodeColor).linkColor(linkColor).linkWidth(G.linkWidth()).linkDirectionalParticles(G.linkDirectionalParticles());chooseLabels();highlightStrip()};
@@ -407,10 +457,10 @@ function select(id,{fly=true,push=true}={}){
  G.linkWidth(l=>lid(l.source)===id||lid(l.target)===id?.9:0).linkDirectionalParticles(0);
  softRefresh();renderDetail(N[id]);
  if(fly)flyTo(N[id]);
- if(mobile())$('#filters').classList.remove('on');
+ if(mobile())drawer(false);if(G.controls())G.controls().autoRotate=false;idle();
 }
 function flyTo(n){if(n.x==null)return;const d=mobile()?420:340,len=Math.hypot(n.x,n.y,n.z)||1,r=1+d/len,off=mobile()&&$('#detail').classList.contains('on')?d*.3:0;G.cameraPosition({x:n.x*r,y:n.y*r-off,z:n.z*r},{x:n.x,y:n.y-off,z:n.z},reduce?0:1100)}
-function clearSel(){st.sel=null;st.path=null;st.hist=[];history.replaceState(null,'',location.pathname+location.search);$('#detail').classList.remove('on','full');document.body.classList.remove('sheet');G.linkWidth(0).linkDirectionalParticles(0);softRefresh()}
+function clearSel(){idle();st.sel=null;st.path=null;st.hist=[];history.replaceState(null,'',location.pathname+location.search);$('#detail').classList.remove('on','full');document.body.classList.remove('sheet');G.linkWidth(0).linkDirectionalParticles(0);softRefresh()}
 /* ---------- detail rendering ---------- */
 const dot=n=>glyph(n.type,baseColor(n));
 const chip=id=>{const n=N[id];return n?`<button class="chip" data-id="${esc(id)}">${dot(n)}${esc(n.name)}</button>`:''};
@@ -510,6 +560,12 @@ function searchBox(inp,box,onPick){
  box.addEventListener('click',e=>{const b=e.target.closest('.res');if(b)pick(b.dataset.id)});
  document.addEventListener('pointerdown',e=>{if(!inp.parentNode.contains(e.target))box.classList.remove('on')});
 }
+/* ---------- drawer ---------- */
+function drawer(open){const f=$('#filters');if(open==null)open=f.classList.contains('shut');
+ f.classList.toggle('shut',!open);document.body.classList.toggle('fshut',!open);$('#filtBtn').classList.toggle('on',open);$('#fchev').textContent=open?'‹':'›';$('#fhandle').setAttribute('aria-expanded',open);
+ if(!mobile())try{localStorage.setItem('atlasDrawer',open?'1':'0')}catch(e){}}
+function initDrawer(){let saved=null;try{saved=localStorage.getItem('atlasDrawer')}catch(e){}
+ drawer(mobile()?false:saved!=null?saved==='1':innerWidth>900)}
 /* ---------- controls ---------- */
 function chipSet(el,entries,set,onChange,colors){
  el.innerHTML=entries.map(([k,l])=>`<button class="tg${set.has(k)?'':' off'}" data-k="${k}" aria-pressed="${set.has(k)}">${colors?(GLY[k]&&el.id==='typeChips'?glyph(k,colors[k]):`<i style="background:${colors[k]}"></i>`):''}${esc(l)}</button>`).join('');
@@ -526,9 +582,9 @@ function controls(){
  $('#colorBy').onchange=e=>{st.colorBy=e.target.value;refresh(st.layout==='clusters');if(st.sel)renderDetail(N[st.sel])};
  const setLayout=l=>{st.layout=l;G.linkVisibility(linkVis);if(l==='realities'&&st.colorBy!=='universe'){st.colorBy='universe';$('#colorBy').value='universe';buildColors();G.nodeColor(nodeColor);paint()}document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));applyLayout()};
  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLayout(b.dataset.l));
- document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{st.order=b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===b));renderStrip();if(st.layout==='timeline')applyLayout();if(st.sel&&!st.path)renderDetail(N[st.sel])});
- $('#filtBtn').onclick=()=>{$('#filters').classList.toggle('on');$('#filtBtn').classList.toggle('on')};
- $('#fclose').onclick=()=>{$('#filters').classList.remove('on');$('#filtBtn').classList.remove('on')};
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{st.order=b.dataset.o;document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===b));renderStrip();hud();if(st.layout==='timeline')applyLayout();if(st.sel&&!st.path)renderDetail(N[st.sel])});
+ $('#filtBtn').onclick=()=>drawer();$('#fhandle').onclick=()=>drawer();
+ $('#fclose').onclick=()=>drawer(false);
  $('#reset').onclick=()=>{st.types=new Set(Object.keys(TYPES));st.links=new Set(Object.keys(LINKS));st.phases=new Set([1,2,3,4,5,6]);st.kinds=new Set(Object.keys(KIND));st.univ=new Set(['main','multi']);st.mvOnly=false;st.colorBy='type';$('#colorBy').value='type';controls();clearSel();setLayout('network');refresh(false)};
  $('#pathBtn').onclick=()=>{const b=$('#pathbox');b.classList.toggle('on');$('#pathBtn').classList.toggle('on');if(b.classList.contains('on'))$('#pa').focus()};
  const pend={};
@@ -559,7 +615,7 @@ function init(){
  G.d3Force('link').distance(l=>l.cat==='ap'?55:l.cat==='rel'?40:70).strength(l=>l.cat==='mv'?.08:l.cat==='sp'||l.cat==='aff'?.05:.25);
  G.d3Force('target',targetForce);
  const ro=new ResizeObserver(()=>G.width(el.clientWidth).height(el.clientHeight));ro.observe(el);
- controls();wire();refresh(false);
+ controls();initDrawer();wire();refresh(false);holo();
  $('#loading').remove();
  let fitted=false;G.onEngineStop(()=>{if(!fitted){fitted=true;if(!st.sel&&!st.path)G.zoomToFit(reduce?0:800,40)}});
  tickLabels();shapes();
