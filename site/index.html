@@ -29,6 +29,11 @@ h1,h2,h3{font-family:Rajdhani,"Barlow Condensed",sans-serif;margin:0;line-height
 #graph{position:absolute;inset:0}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .lb{position:absolute;left:0;top:0;font:13px/1.1 "Share Tech Mono",monospace;color:#bff4ff;white-space:nowrap;text-shadow:0 0 6px rgba(79,227,255,.9),0 0 2px #000;transform-origin:0 0;will-change:transform}
+#tlctl{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:4;display:none;border:1px solid var(--line2);border-radius:var(--r);background:rgba(4,26,38,.88);box-shadow:var(--glow);overflow:hidden}
+body.tlmode #tlctl{display:flex}
+#tlctl button{width:46px;height:44px;border:0;border-right:1px solid var(--line);background:none;color:var(--cy);display:grid;place-items:center}
+#tlctl button:last-child{border-right:0}#tlctl button:hover{background:rgba(79,227,255,.18);color:#fff}#tlctl button:active{background:rgba(79,227,255,.35)}
+@media (max-width:760px){body.sheet #tlctl{display:none}}
 #lanes{position:absolute;left:300px;top:0;z-index:2;pointer-events:none;transition:left .32s}body.fshut #lanes{left:34px}
 #lanes div{position:absolute;left:0;top:-9px;font:11px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cy);background:rgba(2,12,20,.78);padding:2px 7px;border-left:2px solid var(--cy);white-space:nowrap}
 #lanes div:nth-child(6){color:var(--gold);border-color:var(--gold)}
@@ -187,7 +192,7 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
   <button class="hbtn" id="filtBtn">☰ <span class="dsk">Filters</span></button>
  </header>
  <div id="stage">
-  <div id="graph"></div><div id="labels"></div><div id="lanes" style="display:none"><div>Debuts ↑</div><div>Animated · specials · shorts</div><div>Marvel TV</div><div>Disney+</div><div>Films</div><div>Events</div><div>Places · teams · artifacts ↓</div></div>
+  <div id="graph"></div><div id="labels"></div><div id="tlctl" role="group" aria-label="Timeline controls"><button data-tl="start" title="Jump to the start" aria-label="Jump to the start"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.6" height="14"/><path d="M20 5v14l-11-7z"/></svg></button><button data-tl="rew" title="Rewind" aria-label="Rewind"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 5v14L2 12z"/><path d="M22 5v14l-10-7z"/></svg></button><button data-tl="out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="10.7" width="14" height="2.6"/></svg></button><button data-tl="in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="10.7" width="14" height="2.6"/><rect x="10.7" y="5" width="2.6" height="14"/></svg></button><button data-tl="ff" title="Fast forward" aria-label="Fast forward"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M2 5v14l10-7z"/><path d="M12 5v14l10-7z"/></svg></button><button data-tl="end" title="Jump to the end" aria-label="Jump to the end"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 5v14l11-7z"/><rect x="17.4" y="5" width="2.6" height="14"/></svg></button></div><div id="lanes" style="display:none"><div>Debuts ↑</div><div>Animated · specials · shorts</div><div>Marvel TV</div><div>Disney+</div><div>Films</div><div>Events</div><div>Places · teams · artifacts ↓</div></div>
   <div id="loading"><div><div class="ring"></div><h2>MCU <b>ATLAS</b></h2><p id="lmsg">INITIALIZING HOLOGRAPHIC ENGINE…</p></div></div><div id="hudbar"><button id="reset" class="hreset" title="Reset filters, layout and camera">⟲ Reset view</button><div id="hudread"></div></div><div id="scrim"></div><button id="fhandle" aria-label="Show or hide filters" aria-controls="filters"><b id="fchev">‹</b><span>FILTERS</span></button>
   <aside class="panel fx" id="filters" aria-label="Filters">
    <div class="dhd"><h2>Filters</h2><button class="ib" id="fclose" aria-label="Collapse filters">«</button></div>
@@ -489,6 +494,16 @@ function tlDecor(marks,total){
 function tickLanes(){const box=$('#lanes');if(st.layout!=='timeline'){if(box.style.display!=='none')box.style.display='none';return}
  box.style.display='';const t=G.controls().target,H=LB.clientHeight;
  LANES.forEach(([nm,y],i)=>{const e=box.children[i],p=G.graph2ScreenCoords(t.x,y,0);if(p.y<10||p.y>H-10){e.style.display='none'}else{e.style.display='';e.style.transform=`translateY(${p.y|0}px)`}})}
+let tlWant=null,tlWantT=0;
+function tlNav(k){if(st.layout!=='timeline')return;const c=G.controls(),cam=G.camera(),now=performance.now();
+ const cur=tlWant&&now<tlWantT?tlWant:{x:c.target.x,z:cam.position.z},w={x:cur.x,z:cur.z};
+ if(k==='rew')w.x-=cur.z*.75;else if(k==='ff')w.x+=cur.z*.75;else if(k==='start')w.x=cur.z*.5;else if(k==='end')w.x=tl.total-cur.z*.5;
+ else if(k==='in')w.z=cur.z*.72;else if(k==='out')w.z=cur.z*1.4;
+ w.z=Math.max(180,Math.min(Math.max(1200,tl.total*.95),w.z));w.x=Math.max(0,Math.min(tl.total,w.x));
+ tlWant=w;tlWantT=now+500;tlNoSync=now+1500;c.autoRotate=false;
+ G.cameraPosition({x:w.x,y:c.target.y,z:w.z},{x:w.x,y:c.target.y,z:0},reduce?0:420);
+ let best=null,bd=1e9;for(const id in tl.pos){const d=Math.abs(tl.pos[id]-w.x);if(d<bd){bd=d;best=id}}
+ const tile=best&&document.querySelector(`.tile[data-id="${best}"]`);if(tile)tile.scrollIntoView({behavior:reduce?'auto':'smooth',inline:'center',block:'nearest'})}
 function tlSync(){if(st.layout!=='timeline'||performance.now()<tlNoSync)return;const el=$('#tl'),mid=el.scrollLeft+el.clientWidth/2;let best=null;
  for(const t of el.querySelectorAll('.tile')){if(t.offsetLeft+t.offsetWidth/2>=mid){best=t;break}}
  const n=best&&N[best.dataset.id];if(!n||n.fx==null)return;const c=G.controls(),cam=G.camera(),dx=n.fx-c.target.x;
@@ -748,9 +763,11 @@ function wire(){
   if(e.target.closest('#dback')&&st.hist.length)select(st.hist.pop(),{push:false});
   if(e.target.closest('#dfly')&&st.sel)flyTo(N[st.sel]);
   if(e.target.closest('#dexp'))$('#detail').classList.toggle('full')});
+ $('#tlctl').addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(b)tlNav(b.dataset.tl)});
  let tlT;$('#tl').addEventListener('scroll',()=>{clearTimeout(tlT);tlT=setTimeout(tlSync,90)},{passive:true});
  addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(id&&id!==st.sel&&N[id])select(id)});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement.tagName!=='INPUT')clearSel();if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement.tagName!=='INPUT')clearSel();if(st.layout==='timeline'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){const k={ArrowLeft:'rew',ArrowRight:'ff','+':'in','=':'in','-':'out',Home:'start',End:'end'}[e.key];if(k){e.preventDefault();tlNav(k)}}
+  if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();$('#q').focus()}});
 }
 function init(){
  const el=$('#graph');
