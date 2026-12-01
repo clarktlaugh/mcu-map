@@ -332,6 +332,7 @@ function linkColor(l){
  if(st.path){return st.path.links.has(l)?'#f5c542':'rgba(120,110,130,.05)'}
  if(st.sel){return a===st.sel||b===st.sel?({rel:'#ff8fab',mv:'#ff9f1c',loc:'#2ec4b6',lore:'#ffd27f',ev:'#f5c542',aff:'#4cc9f0',sp:'#7bd88f',it:'#c77dff'}[l.cat]||'#ffd0d1'):'rgba(120,110,130,.04)'}
  if(st.layout==='clusters')return ckey(N[lid(l.source)])===ckey(N[lid(l.target)])?'rgba(79,200,255,.16)':'rgba(79,200,255,.025)';
+ if(st.layout==='realities'){const A=N[lid(l.source)],B=N[lid(l.target)];if(A.type==='u'||B.type==='u')return 'rgba(0,0,0,0)';return A.ru===B.ru?'rgba(79,200,255,.1)':l.cat==='mv'?'rgba(255,170,80,.6)':'rgba(255,170,80,.14)'}
  return l.cat==='mv'?'rgba(122,240,255,.32)':l.cat==='loc'?'rgba(0,229,199,.2)':l.cat==='lore'?'rgba(255,210,127,.3)':l.cat==='rel'?'rgba(255,143,171,.3)':'rgba(79,200,255,.13)';
 }
 /* ---------- layout forces ---------- */
@@ -367,12 +368,12 @@ function applyLayout(){
  }else if(st.layout==='realities'){realities()}
  if(st.layout!=='clusters')st.anchors=[];
  shells();placeGrid();hud();lbDirty=true;
- G.d3Force('charge').strength(st.layout==='network'?-55:st.layout==='realities'?-24:-16);
+ G.d3Force('charge').strength(st.layout==='network'?-55:-16);
  if(st.layout==='network'){if(ctrForce)G.d3Force('center',ctrForce)}else{ctrForce=ctrForce||G.d3Force('center');G.d3Force('center',null)}
- const lk=st.layout==='clusters'?.015:1;G.d3Force('link').strength(l=>(l.cat==='mv'?.08:l.cat==='sp'||l.cat==='aff'?.05:.25)*lk);G.linkColor(linkColor);
+ const lk=st.layout==='clusters'?.015:st.layout==='realities'?.02:1;G.d3Force('link').strength(l=>(l.cat==='mv'?.08:l.cat==='sp'||l.cat==='aff'?.05:.25)*lk);G.linkColor(linkColor);
  G.d3ReheatSimulation();
  if(st.layout==='timeline'){const w=seq().length*30;G.cameraPosition({x:0,y:120,z:w*(mobile()?1.6:.9)},{x:0,y:120,z:0},reduce?0:1200)}
- else if(st.layout==='realities'){G.cameraPosition({x:0,y:500,z:RR*(mobile()?3.4:2.3)},{x:0,y:0,z:0},reduce?0:1200)}
+ else if(st.layout==='realities'){G.cameraPosition({x:0,y:RR*.55,z:RR*(mobile()?2.6:1.55)},{x:0,y:0,z:0},reduce?0:1200)}
  else if(st.layout==='clusters'){G.cameraPosition({x:0,y:0,z:CRmax*(mobile()?3.9:2.5)},{x:0,y:0,z:0},reduce?0:1200)}
  else setTimeout(()=>G.zoomToFit(reduce?0:900,40,n=>st.vis.has(n.id)),1800);
 }
@@ -419,25 +420,29 @@ function holo(){
   G.scene().add(grid);placeGrid()};
  tryGrid();
 }
-function placeGrid(){if(grid)grid.position.y=st.layout==='realities'?-(RR-60):st.layout==='clusters'?-(CRmax+50):st.layout==='timeline'?-380:-480}
+function placeGrid(){if(grid)grid.position.y=st.layout==='realities'?-(RR*.55):st.layout==='clusters'?-(CRmax+50):st.layout==='timeline'?-380:-480}
 function hud(){const nv=st.vis.size,lv=links.filter(linkVis).length;$('#hudread').innerHTML=`NODES <b>${nv}</b> · LINKS <b>${lv}</b> · VIEW <b>${st.layout.toUpperCase()}</b> · ORDER <b>${st.order==='chrono'?'IN-UNIVERSE':'RELEASE'}</b> · COLOUR <b>${({type:'KIND',species:'SPECIES',aff:'AFFILIATION',phase:'PHASE',universe:'UNIVERSE'})[st.colorBy]}</b>`}
 let RR=900,bub={};
 const uOf=n=>n.type==='t'||n.type==='ev'||n.type==='v'||n.type==='p'?n.d.u:n.type==='c'?n.home:n.type==='u'?n.id.slice(2):null;
 function realities(){
  const us=nodes.filter(n=>n.type==='u'),cnt={};
- nodes.forEach(n=>{const u=uOf(n);if(u)cnt[u]=(cnt[u]||0)+1});
- const r0=Math.max(200,Math.sqrt(cnt.u616)*17),others=us.filter(u=>u.id!=='u-u616');RR=r0+420;
- bub={u616:[0,0,0,r0]};
- others.forEach((u,i)=>{const a=i/others.length*Math.PI*2,rad=Math.max(70,Math.sqrt(cnt[u.id.slice(2)]||1)*26);bub[u.id.slice(2)]=[Math.cos(a)*(r0+rad+240),Math.sin(a*2)*110,Math.sin(a)*(r0+rad+240),rad]});
- const reg={Earth:[-.45,-.1,0],Cosmos:[.45,.25,0],Realm:[0,.55,-.3]};
+ // every node gets a reality: its own, or the one most of its neighbours live in
+ nodes.forEach(n=>{n.ru=uOf(n)});
+ nodes.forEach(n=>{if(n.ru)return;const c={};adj[n.id].forEach(([o])=>{const u=N[o].ru;if(u&&N[o].type!=='u')c[u]=(c[u]||0)+1});n.ru=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'u616'});
+ nodes.forEach(n=>{if(st.vis.has(n.id))cnt[n.ru]=(cnt[n.ru]||0)+1});
+ const rad=u=>(18+14*Math.cbrt(cnt[u]||1))*(u==='u616'?1.35:1.1),r0=rad('u616'),others=us.filter(u=>u.id!=='u-u616').sort((a,b)=>(cnt[b.id.slice(2)]||0)-(cnt[a.id.slice(2)]||0));
+ bub={u616:[0,0,0,r0]};let far=r0;
+ others.forEach((u,j)=>{const id=u.id.slice(2),i=(j*5)%others.length,a=i/others.length*Math.PI*2,r=rad(id),d=r0+r+190+(j%2)*90;bub[id]=[Math.cos(a)*d,(j%2?1:-1)*(40+r*.4),Math.sin(a)*d,r];far=Math.max(far,d+r)});
+ const ks=Object.keys(bub).filter(k=>k!=='u616');
+ for(let it=0;it<60;it++)for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const A=bub[ks[i]],B=bub[ks[j]],dx=B[0]-A[0],dy=B[1]-A[1],dz=B[2]-A[2],d=Math.hypot(dx,dy,dz)||1,min=A[3]+B[3]+50;
+  if(d<min){const m=(min-d)/d/2;A[0]-=dx*m;A[1]-=dy*m;A[2]-=dz*m;B[0]+=dx*m;B[1]+=dy*m;B[2]+=dz*m}}
+ RR=far+60;
+ const reg={Earth:[-.3,-.1,0],Cosmos:[.3,.2,0],Realm:[0,.4,-.25]};
  nodes.forEach(n=>{
-  if(n.type==='u'){const b=bub[n.id.slice(2)];[n.fx,n.fy,n.fz]=[b[0],b[1]+b[3]+30,b[2]];return}
-  const u=uOf(n),b=u&&bub[u];
-  if(b){let [x,y,z,rad]=b;const k=n.type==='p'?reg[n.d.region]:n.type==='t'?[0,-.2,0]:n.type==='ev'?[0,-.5,.2]:n.type==='v'?[.2,.1,.4]:[0,0,0];
-   n.tx=x+k[0]*rad;n.ty=y+k[1]*rad;n.tz=z+k[2]*rad;n.tk=n.type==='c'?.05:.12}
-  else{const cs=adj[n.id].map(([o])=>N[o]).filter(o=>o.type==='c');const xs=cs.map(c=>bub[c.home]).filter(Boolean);
-   if(xs.length){n.tx=xs.reduce((a,b)=>a+b[0],0)/xs.length;n.ty=r0+180;n.tz=xs.reduce((a,b)=>a+b[2],0)/xs.length;n.tk=.04}}
- });
+  if(n.type==='u'){const b=bub[n.id.slice(2)];[n.fx,n.fy,n.fz]=[b[0],b[1]+b[3]+8,b[2]];return}
+  const b=bub[n.ru];if(!b)return;const [x,y,z,r]=b,big=n.ru==='u616';
+  const k=!big?[0,0,0]:n.type==='p'?reg[n.d.region]:n.type==='t'?[0,-.25,0]:n.type==='ev'?[0,-.45,.2]:n.type==='o'||n.type==='s'||n.type==='i'?[0,.1,.35]:[0,0,0];
+  n.tx=x+k[0]*r;n.ty=y+k[1]*r;n.tz=z+k[2]*r;n.tk=.22});
 }
 let shellGrp=[];
 let CR=300,CRmax=100,clu=[],ctrForce=null;
