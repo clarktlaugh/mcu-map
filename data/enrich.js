@@ -1,5 +1,14 @@
 // Fuller history/origin text that overrides the short fields in chars2.js
 module.exports = {
+matt:{o:"Blinded as a boy in Hell's Kitchen when a truck spilled chemicals into his eyes, Matt gained heightened senses. Stick of the Chaste trained him to fight.",h:"Opened Nelson & Murdock with Foggy and became Daredevil, bringing down Wilson Fisk. Fought the Punisher, loved and lost Elektra, battled the Hand with the Defenders and was buried under Midland Circle. Survived, faced Bullseye and sent Fisk back to prison. Years later he represented Peter Parker and met Jennifer Walters. After Foggy's murder he quit, then led the resistance against Mayor Fisk and was jailed after publicly confirming he is Daredevil.",ab:"Radar-like heightened senses; elite martial artist; billy clubs; trial lawyer."},
+fisk:{o:"Raised in Hell's Kitchen by an abusive father, whom he killed as a boy.",h:"Built a criminal empire in Hell's Kitchen after the Battle of New York, was exposed by Daredevil, and returned to power through the FBI before being jailed again. Raised Maya Lopez, was shot by her, became mayor of New York, and fought Daredevil's resistance until he was pushed out of power.",ab:"Immense strength; strategist; political and criminal influence."},
+frank:{o:"A Marine whose wife and children were killed in a cartel shootout in Central Park, a cover-up of the CIA's Operation Cerberus.",h:"Waged war on the gangs as the Punisher, exposed Cerberus and killed Billy Russo. Later clashed with and joined Matt Murdock against Fisk, starred in his own special, and teamed with Spider-Man.",ab:"Elite Marine combat skills; firearms; tactics."},
+apadd:{matt:{dd1:"Lead. Becomes Daredevil; brings down Fisk.",dd2:"Lead. Faces the Punisher and the Hand.",def:"Defender; buried under Midland Circle.",dd3:"Lead. Faces Bullseye and Fisk."},
+ fisk:{dd1:"Villain. Builds his empire; first arrest.",dd3:"Villain. Frames Daredevil."},
+ frank:{dd2:"Introduced; wars on the gangs.",pun1:"Lead. Exposes Cerberus.",pun2:"Lead. Kills Billy Russo."},
+ peggy:{ac1:"Lead. Clears Howard's name.",ac2:"Lead. Faces Whitney Frost."},howard:{ac1:"Hides from the SSR.",ac2:"Funds Peggy's work."},
+ elektra:{},maya:{},trevor:{}},
+affadd:{matt:["defenders","nelsonmurdock"],frank:[],peggy:["ssr"]},
 homes:{octavius:"unwh",goblin:"unwh",xavier838:"u838",cassandra:"uvoid",uatu:"uwhatif",kahhori:"uwhatif",kang:"utva",sylvie:"utva",mobius:"utva",logan:"u10005",deadpool:"u10005"},
 bucky:{st:"Alive; Congressional candidate turned New Avenger"},
 melina:{h:"Played the mother of Natasha and Yelena in the Ohio sleeper-cell family. Stayed in the Red Room developing chemical mind control for Dreykov, then turned on him and helped her 'daughters' free the Widows."},

@@ -67,7 +67,7 @@ header{display:flex;align-items:center;gap:10px;padding:0 12px;background:linear
 #fhandle span{writing-mode:vertical-rl;transform:rotate(180deg);font:11px "Share Tech Mono",monospace;letter-spacing:.18em}
 #fhandle:hover{background:rgba(79,227,255,.18)}
 body.fshut #fhandle{left:0}
-body.fshut #hudread{left:40px}
+body.fshut #hudbar{left:40px}
 #detail{right:12px;width:min(400px,40vw);padding:0;display:none}
 #detail.on{display:block;animation:hin .35s ease-out}
 @keyframes hin{from{opacity:0;transform:translateX(14px);filter:brightness(2)}}
@@ -90,6 +90,11 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
 .reset{margin-top:14px;width:100%;height:40px;border-radius:var(--r);border:1px solid var(--line);background:none;font:600 15px Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .reset:hover{border-color:var(--red);color:#fff;box-shadow:0 0 12px rgba(255,90,95,.35)}
 .dhead{position:sticky;top:0;background:linear-gradient(rgba(4,26,38,.97),rgba(4,22,32,.92));padding:14px 16px 12px;border-bottom:1px solid var(--line);z-index:1}
+.holo{position:relative;height:178px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 88%,rgba(79,227,255,.22),transparent 60%),linear-gradient(rgba(79,227,255,.04) 1px,transparent 1px) 0 0/100% 4px;overflow:hidden}
+.holo canvas{position:absolute;inset:0;width:100%;height:100%}
+.holo .hid{position:absolute;left:12px;top:10px;font:11px/1.4 "Share Tech Mono",monospace;color:var(--cy);letter-spacing:.1em;text-shadow:var(--glow)}
+.holo a{position:absolute;right:10px;bottom:8px;font:12px "Share Tech Mono",monospace;color:var(--cy);text-decoration:none;border:1px solid var(--line);padding:4px 8px;border-radius:var(--r);background:rgba(2,14,22,.7)}
+.holo a:hover{border-color:var(--cy);box-shadow:var(--glow);color:#fff}
 .dhead::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--cy),transparent);box-shadow:var(--glow)}
 .dtop{display:flex;gap:6px;margin-bottom:8px}
 .ib{width:36px;height:36px;border-radius:var(--r);border:1px solid var(--line);background:rgba(79,227,255,.07);display:grid;place-items:center;font-size:16px;line-height:1;color:var(--cy)}
@@ -127,7 +132,7 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
 .tile{flex:none;width:126px;height:74px;border:1px solid var(--line);border-top:2px solid var(--c);border-radius:var(--r);background:linear-gradient(rgba(79,227,255,.07),rgba(79,227,255,.02));padding:5px 8px;text-align:left;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 8px 14px -12px var(--c)}
 .tile:hover{border-color:var(--cy)}
 .tile b{font:700 15px/1.05 Rajdhani,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tile small{font:11px "Share Tech Mono",monospace;color:var(--dim);white-space:nowrap}
+.tile small{font:11px "Share Tech Mono",monospace;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.ev{width:110px;--c:var(--gold);border-style:dashed solid solid}
 .tile.dim{opacity:.25}
 .tile.on{background:rgba(255,90,95,.14);border-color:var(--red);box-shadow:0 0 14px rgba(255,90,95,.35),inset 0 0 0 1px var(--red)}
@@ -138,7 +143,10 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
 #pathbox p{margin:0 0 10px;font:13px "Share Tech Mono",monospace;color:var(--cy);letter-spacing:.06em}
 .pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .pb .search{max-width:none}
-#hudread{position:absolute;left:310px;bottom:12px;z-index:4;font:11px/1.5 "Share Tech Mono",monospace;color:var(--dim);letter-spacing:.08em;pointer-events:none;text-shadow:0 0 4px #000}
+#hudbar{position:absolute;left:310px;bottom:10px;z-index:4;display:flex;align-items:center;gap:12px;pointer-events:none;transition:left .32s cubic-bezier(.2,.8,.2,1)}
+.hreset{pointer-events:auto;height:34px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r);background:rgba(4,26,38,.85);color:var(--cy);font:600 14px Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:var(--glow)}
+.hreset:hover{background:rgba(79,227,255,.2);color:#fff}
+#hudread{font:11px/1.5 "Share Tech Mono",monospace;color:var(--dim);letter-spacing:.08em;pointer-events:none;text-shadow:0 0 4px #000}
 #hudread b{color:var(--cy);font-weight:400}
 #loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:30;background:radial-gradient(circle,rgba(0,120,170,.25),var(--bg) 60%)}
 #loading h2{font-size:46px;letter-spacing:.16em;text-shadow:var(--glow)}#loading h2 b{color:var(--cy)}
@@ -148,13 +156,14 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
 .tip{background:rgba(3,18,28,.95);border:1px solid var(--line2);padding:5px 9px;border-radius:var(--r);font:13px "Share Tech Mono",monospace;box-shadow:var(--glow)}
 .note{font:12px/1.5 "Share Tech Mono",monospace;color:var(--dim);margin-top:12px}
 .mob{display:none}
-@media (max-width:900px){#hudread{left:40px}}
+@media (max-width:900px){#hudbar{left:40px}}
 @media (max-width:760px){
- header{gap:6px;padding:0 8px}.brand span,.dsk,#hudread,#fhandle{display:none}.brand h1{font-size:21px;letter-spacing:.08em}.mob{display:flex}
+ header{gap:6px;padding:0 8px}.brand span,.dsk,#hudread,#fhandle{display:none}
+ #hudbar{left:10px!important}body.sheet #hudbar{display:none}.brand h1{font-size:21px;letter-spacing:.08em}.mob{display:flex}
  .hbtn{padding:0 11px}
  #filters{width:min(340px,88vw)}
  #scrim{position:absolute;inset:0;z-index:4;background:rgba(0,6,12,.55);display:none}body:not(.fshut) #scrim{display:block}
- #detail{left:0;right:0;bottom:0;top:auto;width:auto;max-height:52%}#detail.full{max-height:88%}
+ #detail{left:0;right:0;bottom:0;top:auto;width:auto;max-height:52%}.holo{height:124px}#detail.full{max-height:88%}
  .dhead h2{font-size:28px}
  .tile{width:108px;height:68px}.tile.ev{width:96px}
  .sbar h3,#stripNote{display:none}
@@ -174,7 +183,7 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
  </header>
  <div id="stage">
   <div id="graph"></div><div id="labels"></div>
-  <div id="loading"><div><div class="ring"></div><h2>MCU <b>ATLAS</b></h2><p id="lmsg">INITIALIZING HOLOGRAPHIC ENGINE…</p></div></div><div id="hudread"></div><div id="scrim"></div><button id="fhandle" aria-label="Show or hide filters" aria-controls="filters"><b id="fchev">‹</b><span>FILTERS</span></button>
+  <div id="loading"><div><div class="ring"></div><h2>MCU <b>ATLAS</b></h2><p id="lmsg">INITIALIZING HOLOGRAPHIC ENGINE…</p></div></div><div id="hudbar"><button id="reset" class="hreset" title="Reset filters, layout and camera">⟲ Reset view</button><div id="hudread"></div></div><div id="scrim"></div><button id="fhandle" aria-label="Show or hide filters" aria-controls="filters"><b id="fchev">‹</b><span>FILTERS</span></button>
   <aside class="panel fx" id="filters" aria-label="Filters">
    <div class="dhd"><h2>Filters</h2><button class="ib" id="fclose" aria-label="Collapse filters">«</button></div>
    <div class="mob" style="flex-direction:column"><h3>Layout</h3><div class="seg" id="layoutSeg2" style="margin-bottom:4px"><button data-l="network" class="on">Network</button><button data-l="timeline">Timeline</button><button data-l="clusters">Clusters</button><button data-l="realities">Realities</button></div></div>
@@ -186,8 +195,8 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
    <h3>Colour and cluster by</h3>
    <select class="sel" id="colorBy"><option value="type">Kind of thing</option><option value="species">Species / race</option><option value="aff">Team / agency / nation</option><option value="phase">Phase</option><option value="universe">Universe</option></select>
    <div class="legend" id="legend"></div>
-   <button class="reset" id="reset">Reset view</button>
-   <p class="note">Drag to orbit, scroll or pinch to zoom, tap any point for its dossier. Realities puts each universe in its own bubble, with places grouped into Earth, Cosmos and Realms. Shapes: cube = title, sphere = character, wire sphere = variant, diamond = event, hexagon = team, pyramid = species, gem = artifact, pin = place, ring = universe. In-universe years are approximate. Includes Marvel Studios releases and ABC's Agents of S.H.I.E.L.D.; the 2026 titles released after mid-2026 have shorter write-ups.</p>
+   
+   <p class="note">Drag to orbit, scroll or pinch to zoom, tap any point for its dossier. Realities puts each universe in its own bubble, with places grouped into Earth, Cosmos and Realms. Shapes: cube = title, sphere = character, wire sphere = variant, diamond = event, hexagon = team, pyramid = species, gem = artifact, pin = place, ring = universe. In-universe years are approximate. Includes Marvel Studios releases plus Marvel Television's ABC, Netflix, Hulu and Freeform series; the 2026 titles released after mid-2026 have shorter write-ups.</p>
   </aside>
   <aside class="panel hud" id="detail" aria-live="polite"></aside>
   <div id="pathbox" class="hud"><p>Find how two things in the saga connect.</p><div class="pb"><div class="search" id="s2"><input id="pa" placeholder="From…" autocomplete="off"><div class="results" id="par"></div></div><div class="search" id="s3"><input id="pb" placeholder="To…" autocomplete="off"><div class="results" id="pbr"></div></div></div></div>
@@ -206,8 +215,9 @@ const TYPES={t:['Titles','#ff5a5f'],c:['Characters','#c9f6ff'],v:['Variants','#7
 const GLY={t:'<rect x="2" y="2" width="8" height="8" rx="1"/>',c:'<circle cx="6" cy="6" r="5"/>',v:'<circle cx="6" cy="6" r="4.3" fill="none" stroke="C" stroke-width="1.6" stroke-dasharray="2 1.4"/>',ev:'<path d="M6 0L11 6L6 12L1 6Z"/>',o:'<path d="M6 .5L10.8 3.2V8.8L6 11.5L1.2 8.8V3.2Z"/>',s:'<path d="M6 1L11.5 11H.5Z"/>',i:'<path d="M3 1H9L11.5 4.2L6 11.5L.5 4.2Z"/>',p:'<path d="M6 11.8L1.6 5.2A4.6 4.6 0 1 1 10.4 5.2Z"/>',u:'<circle cx="6" cy="6" r="4.2" fill="none" stroke="C" stroke-width="2.4"/>'};
 const glyph=(t,c)=>`<svg class="gl" viewBox="0 0 12 12" fill="${c}" aria-hidden="true">${GLY[t].replace(/"C"/g,'"'+c+'"')}</svg>`;
 const ONE={t:'Title',c:'Character',v:'Variant',ev:'Event',o:'Organization',s:'Species',i:'Artifact',p:'Place',u:'Universe'};
+const KSHORT={film:'Film',series:'Disney+',abc:'ABC',netflix:'Netflix',hulu:'Hulu',freeform:'Freeform',special:'Special',animated:'Animated'};
 const LINKS={ap:'Appearances',aff:'Teams',sp:'Species',rel:'Relationships',ev:'Events',it:'Artifacts',loc:'Places',lore:'Lore',mv:'Multiverse'};
-const KIND={film:'Film',series:'Disney+ series',abc:'ABC series',special:'Special',animated:'Animated'};
+const KIND={film:'Film',series:'Disney+ series',abc:'ABC series',netflix:'Netflix series',hulu:'Hulu series',freeform:'Freeform series',special:'Special',animated:'Animated'};
 const PAL=['#ff5c5c','#4cc9f0','#f5c542','#7bd88f','#c77dff','#ff9f1c','#4895ef','#f72585','#2ec4b6','#e9c46a','#b5e48c','#ff8fab'];
 const mobile=()=>matchMedia('(max-width:760px)').matches;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -330,7 +340,7 @@ function applyLayout(){
  nodes.forEach(n=>{n.fx=n.fy=n.fz=undefined;n.tx=null});
  if(st.layout==='timeline'){
   const s=seq(),W=30,off=s.length*W/2,pos={};
-  const lane={film:0,series:70,abc:-140,special:-70,animated:140};
+  const lane={film:0,series:70,abc:-140,netflix:-210,hulu:-280,freeform:-280,special:-70,animated:140};
   s.forEach((n,i)=>{pos[n.id]=i*W-off;
    if(n.type==='t'){n.fx=pos[n.id];n.fy=lane[n.d.kind];n.fz=n.d.u==='u616'?0:n.d.u==='utva'?180:-180}
    else{n.fx=pos[n.id];n.fy=-170;n.fz=n.d.u==='u616'?0:-180}});
@@ -463,7 +473,46 @@ function select(id,{fly=true,push=true}={}){
  if(mobile())drawer(false);if(G.controls())G.controls().autoRotate=false;idle();
 }
 function flyTo(n){if(n.x==null)return;const d=mobile()?420:340,len=Math.hypot(n.x,n.y,n.z)||1,r=1+d/len,off=mobile()&&$('#detail').classList.contains('on')?d*.3:0;G.cameraPosition({x:n.x*r,y:n.y*r-off,z:n.z*r},{x:n.x,y:n.y-off,z:n.z},reduce?0:1100)}
-function clearSel(){idle();st.sel=null;st.path=null;st.hist=[];history.replaceState(null,'',location.pathname+location.search);$('#detail').classList.remove('on','full');document.body.classList.remove('sheet');G.linkWidth(0).linkDirectionalParticles(0);softRefresh()}
+function clearSel(){cancelAnimationFrame(holoRAF);idle();st.sel=null;st.path=null;st.hist=[];history.replaceState(null,'',location.pathname+location.search);$('#detail').classList.remove('on','full');document.body.classList.remove('sheet');G.linkWidth(0).linkDirectionalParticles(0);softRefresh()}
+/* ---------- hologram emblem ---------- */
+const hash=str=>{let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function rng(seed){return()=>{seed=Math.imul(seed^seed>>>15,2246822507)^Math.imul(seed^seed>>>13,3266489909);return((seed^=seed>>>16)>>>0)/4294967296}}
+const wiki=n=>'https://marvelcinematicuniverse.fandom.com/wiki/Special:Search?search='+encodeURIComponent(n.name.replace(/\s*\(.*?\)\s*/g,' ').trim())+'&go=Go';
+function holoHTML(n){return `<div class="holo"><canvas id="holoC"></canvas><div class="hid">${esc(ONE[n.type].toUpperCase())} // ID ${hash(n.id).toString(16).slice(0,6).toUpperCase()}<br>${esc((n.type==='t'?KIND[n.d.kind]+' · '+n.d.rel.slice(0,4):n.type==='c'?(n.d.sp||[]).map(x=>N['s-'+x]?.name).join(' / '):n.type==='p'?n.d.region:'').toUpperCase())}</div><a href="${wiki(n)}" target="_blank" rel="noopener">ARCHIVE ↗</a></div>`}
+function shape3(t){const V=[],E=[];const ring=(n,y,r,o=0)=>{const b=V.length;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+o;V.push([Math.cos(a)*r,y,Math.sin(a)*r]);E.push([b+i,b+(i+1)%n])}return b};
+ if(t==='t'){const c=.8;[[-c,-c,-c],[c,-c,-c],[c,c,-c],[-c,c,-c],[-c,-c,c],[c,-c,c],[c,c,c],[-c,c,c]].forEach(v=>V.push(v));E.push([0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7])}
+ else if(t==='ev'){[[.9,0,0],[-.9,0,0],[0,1.35,0],[0,-1.35,0],[0,0,.9],[0,0,-.9]].forEach(v=>V.push(v));[[2,0],[2,1],[2,4],[2,5],[3,0],[3,1],[3,4],[3,5],[0,4],[4,1],[1,5],[5,0]].forEach(e=>E.push(e))}
+ else if(t==='o'){const a=ring(6,.45,1),b=ring(6,-.45,1);for(let i=0;i<6;i++)E.push([a+i,b+i])}
+ else if(t==='s'){const q=.9;[[q,q,q],[-q,-q,q],[-q,q,-q],[q,-q,-q]].forEach(v=>V.push(v));[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].forEach(e=>E.push(e))}
+ else if(t==='i'){const top=V.length;V.push([0,1.2,0]);const r1=ring(8,.35,1),bot=V.length;V.push([0,-1.25,0]);for(let i=0;i<8;i++){E.push([top,r1+i],[bot,r1+i])}}
+ else if(t==='p'){const r1=ring(12,.6,.85),ap=V.length;V.push([0,-1.3,0]);for(let i=0;i<12;i+=2)E.push([r1+i,ap]);ring(10,.95,.45)}
+ else if(t==='u'){for(let k=0;k<10;k++){const a=k/10*Math.PI*2,b=V.length;for(let i=0;i<14;i++){const v=i/14*Math.PI*2;V.push([(1+.3*Math.cos(v))*Math.cos(a),.3*Math.sin(v),(1+.3*Math.cos(v))*Math.sin(a)]);E.push([b+i,b+(i+1)%14])}}ring(28,0,1.3);ring(28,0,.7)}
+ else{for(let k=-2;k<=2;k++)ring(20,k*.38,Math.sqrt(1-(k*.38)**2));for(let m=0;m<6;m++){const b=V.length;for(let i=0;i<20;i++){const a=i/20*Math.PI*2;V.push([Math.sin(a)*Math.cos(m/6*Math.PI),Math.cos(a),Math.sin(a)*Math.sin(m/6*Math.PI)]);E.push([b+i,b+(i+1)%20])}}}
+ return{V,E}}
+let holoRAF;
+function holoStart(n){cancelAnimationFrame(holoRAF);const cv=$('#holoC');if(!cv)return;const ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
+ const W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+ const col=baseColor(n),sh=shape3(n.type),R=rng(hash(n.id)),rings=[0,1,2].map(i=>({r:38+i*14+R()*6,sp:(R()-.5)*1.6,segs:Array.from({length:3+((R()*6)|0)},()=>[R()*6.28,.2+R()*1.1])}));
+ const ticks=(R()*24|0)+12,cx=W/2,cy=H*.46,S=Math.min(W,H)*.2,t0=performance.now();
+ const draw=now=>{const t=(now-t0)/1000,ry=reduce?.6:t*.7,rx=-.35;ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+  const flick=reduce?1:.85+.15*Math.sin(t*23)*Math.sin(t*7.1);
+  // projector base and beam
+  const g=ctx.createLinearGradient(0,cy,0,H);g.addColorStop(0,'rgba(79,227,255,0)');g.addColorStop(1,'rgba(79,227,255,.18)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(cx-S*1.3,cy);ctx.lineTo(cx+S*1.3,cy);ctx.lineTo(cx+S*.7,H-14);ctx.lineTo(cx-S*.7,H-14);ctx.fill();
+  ctx.strokeStyle='rgba(79,227,255,.5)';ctx.lineWidth=1;for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(cx,H-14,S*(.7+k*.18),5+k*2,0,0,7);ctx.stroke()}
+  // emblem rings
+  rings.forEach((rg,i)=>{ctx.strokeStyle=col;ctx.globalAlpha=.55*flick;ctx.lineWidth=i===1?2.2:1.2;rg.segs.forEach(([a,l])=>{ctx.beginPath();ctx.arc(cx,cy,rg.r*S/45,a+t*rg.sp*(reduce?0:1),a+l+t*rg.sp*(reduce?0:1));ctx.stroke()})});
+  ctx.globalAlpha=.35*flick;for(let i=0;i<ticks;i++){const a=i/ticks*6.283+(reduce?0:t*.2),r1=S*1.55,r2=S*1.65;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1*.92);ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2*.92);ctx.stroke()}
+  // shape
+  const cyr=Math.cos(ry),syr=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
+  const P=sh.V.map(([x,y,z])=>{let X=x*cyr+z*syr,Z=-x*syr+z*cyr,Y=y*cxr-Z*sxr;Z=y*sxr+Z*cxr;const f=3.2/(3.2+Z);return[cx+X*S*.62*f,cy-Y*S*.62*f,Z]});
+  ctx.lineWidth=1.4;ctx.shadowColor=col;ctx.shadowBlur=8;
+  sh.E.forEach(([a,b])=>{const z=(P[a][2]+P[b][2])/2;ctx.globalAlpha=(.45+.45*(1-(z+1.3)/2.6))*flick;ctx.strokeStyle=n.type==='v'&&((a+b)%2)?'rgba(255,255,255,.4)':col;ctx.beginPath();ctx.moveTo(P[a][0],P[a][1]);ctx.lineTo(P[b][0],P[b][1]);ctx.stroke()});
+  ctx.shadowBlur=0;ctx.globalAlpha=.9*flick;ctx.fillStyle='#e8fbff';P.forEach(p=>{ctx.fillRect(p[0]-1,p[1]-1,2,2)});
+  // scanlines + glitch band
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='rgba(2,10,16,.35)';for(let y=0;y<H;y+=3)ctx.fillRect(0,y,W,1);
+  if(!reduce){const gy=((t*60)%(H+40))-20;ctx.fillStyle='rgba(79,227,255,.07)';ctx.fillRect(0,gy,W,10)}
+  if(!reduce)holoRAF=requestAnimationFrame(draw)};
+ holoRAF=requestAnimationFrame(draw)}
 /* ---------- detail rendering ---------- */
 const dot=n=>glyph(n.type,baseColor(n));
 const chip=id=>{const n=N[id];return n?`<button class="chip" data-id="${esc(id)}">${dot(n)}${esc(n.name)}</button>`:''};
@@ -471,7 +520,7 @@ const chips=ids=>`<div class="chips">${ids.map(chip).join('')}</div>`;
 const sortT=ids=>ids.map(id=>N[id]).filter(Boolean).sort((a,b)=>st.order==='chrono'?((a.d.year??99999)-(b.d.year??99999)||a.d.rel.localeCompare(b.d.rel)):a.d.rel.localeCompare(b.d.rel));
 const fmtDate=s=>new Date(s+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
 const yr=y=>y==null?'Outside time / varies':y<0?Math.abs(y)+' BCE':'c. '+y;
-function head(n,extra){return `<div class="dhead"><div class="dtop"><button class="ib" id="dback" aria-label="Back" ${st.hist.length?'':'disabled style="opacity:.3"'}>←</button><span class="spacer" style="flex:1"></span><button class="ib mob" id="dexp" aria-label="Expand">⤢</button><button class="ib" id="dfly" aria-label="Fly to">◎</button><button class="ib" id="dclose" aria-label="Close">✕</button></div><span class="kind">${dot(n)}${esc(n.type==='t'?KIND[n.d.kind]:n.type==='o'?cap(n.d.kind):n.type==='p'?'Place · '+n.d.region:ONE[n.type])}</span><h2>${esc(n.name)}</h2>${extra||''}</div>`}
+function head(n,extra){return `${holoHTML(n)}<div class="dhead"><div class="dtop"><button class="ib" id="dback" aria-label="Back" ${st.hist.length?'':'disabled style="opacity:.3"'}>←</button><span class="spacer" style="flex:1"></span><button class="ib mob" id="dexp" aria-label="Expand">⤢</button><button class="ib" id="dfly" aria-label="Fly to">◎</button><button class="ib" id="dclose" aria-label="Close">✕</button></div><span class="kind">${dot(n)}${esc(n.type==='t'?KIND[n.d.kind]:n.type==='o'?cap(n.d.kind):n.type==='p'?'Place · '+n.d.region:ONE[n.type])}</span><h2>${esc(n.name)}</h2>${extra||''}</div>`}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 function renderDetail(n){
  const el=$('#detail');let h='';const nb=adj[n.id];
@@ -520,7 +569,7 @@ function renderDetail(n){
    if(top.length)h+=`<h4>MOST-FEATURED IN</h4>`+chips(top.map(([t])=>'t-'+t))}
  }
  const lo=nb.filter(([o,l])=>l.cat==='lore');if(lo.length)h+=`<h4>LORE CONNECTIONS</h4>`+lo.map(([o,l])=>`<button class="row" data-id="${o}"><b>${dot(N[o])}${esc(N[o].name)}<small>${esc(ONE[N[o].type])}</small></b><span>${esc(l.label)}</span></button>`).join('');
- el.innerHTML=h+'</div>';el.classList.add('on');el.scrollTop=0;document.body.classList.add('sheet');
+ el.innerHTML=h+'</div>';el.classList.add('on');el.scrollTop=0;holoStart(n);document.body.classList.add('sheet');
 }
 function renderPath(){
  const p=st.path,el=$('#detail');const ids=p.nodes;
@@ -540,7 +589,7 @@ function renderStrip(){
  const s=seq().filter(n=>st.vis.has(n.id));let last,h='';
  s.forEach(n=>{const y=n.type==='t'?(st.order==='chrono'?n.d.year:+n.d.rel.slice(0,4)):n.d.y;const yl=y==null?'∞':y<0?Math.abs(y)+'BC':y;
   if(yl!==last&&(st.order==='chrono'||n.type==='t')){h+=`<div class="yr">${yl}</div>`;last=yl}
-  h+=n.type==='t'?`<button class="tile" data-id="${n.id}" style="--c:${TYPES.t[1]}"><b>${esc(n.name)}</b><small>${KIND[n.d.kind]} · ${st.order==='chrono'?n.d.rel.slice(0,4):yr(n.d.year)}</small></button>`
+  h+=n.type==='t'?`<button class="tile" data-id="${n.id}" style="--c:${TYPES.t[1]}"><b>${esc(n.name)}</b><small>${KSHORT[n.d.kind]} · ${st.order==='chrono'?n.d.rel.slice(0,4):yr(n.d.year)}</small></button>`
    :`<button class="tile ev" data-id="${n.id}"><b>${esc(n.name)}</b><small>Event</small></button>`});
  $('#tl').innerHTML=h;$('#stripNote').textContent=st.order==='chrono'?'Story order; ∞ = outside time or many realities':'Order of release';
  highlightStrip();

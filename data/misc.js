@@ -34,6 +34,18 @@ exports.species = [
 
 // [id, name, kind, description]
 exports.orgs = [
+["defenders","The Defenders","team","Daredevil, Jessica Jones, Luke Cage and Iron Fist, united against the Hand."],
+["nelsonmurdock","Nelson & Murdock","company","Matt and Foggy's Hell's Kitchen law firm."],
+["hand","The Hand","org","Ancient criminal order of immortal fingers exiled from K'un-Lun."],
+["chaste","The Chaste","order","Stick's warrior order against the Hand."],
+["kunlun","K'un-Lun","realm","Mystical city that appears on Earth every 15 years; home of the Iron Fist."],
+["randent","Rand Enterprises","company","Danny Rand's family company."],
+["nypd","NYPD","agency","New York City Police Department."],
+["leviathan","Leviathan","org","Soviet spy network of the 1940s."],
+["attilanroyal","Inhuman Royal Family","nation","Rulers of Attilan."],
+["runaways","The Runaways","team","Teens who fled Pride."],
+["pride","Pride","org","Los Angeles power couples sacrificing teens for Jonah."],
+["roxxon","Roxxon","company","Corrupt energy giant behind the New Orleans rig disaster."],
 ["accusers","Accuser Corps","org","Kree enforcers of judgment; Ronan's order."],
 ["afterlife","Afterlife","org","Hidden sanctuary that guided new Inhumans through Terrigenesis, led by Jiaying."],
 ["avengers","Avengers","team","Earth's Mightiest Heroes, assembled by Nick Fury in 2012; scattered after Civil War and Endgame."],
@@ -94,6 +106,15 @@ exports.universes = [
 
 // [id, name, year, titles, chars, description, universe]
 exports.events = [
+["e-leviathan","Leviathan and Midnight Oil",1946,["ac1"],["peggy","jarvis","howard","dottie","sousa"],"Peggy clears Howard's name.","u616"],
+["e-zeromatter","Zero Matter in Los Angeles",1947,["ac2"],["peggy","whitney","jarvis","sousa"],"Peggy closes the rift.","u616"],
+["e-fiskfall","Fisk's first fall",2015,["dd1"],["matt","fisk","foggy","karen","gao"],"Daredevil exposes Fisk.","u616"],
+["e-kilgrave","Kilgrave's end",2015,["jj1"],["jessica","kilgrave","trish","luke"],"Jessica kills Kilgrave.","u616"],
+["e-midland","Fall of Midland Circle",2017,["def"],["matt","jessica","luke","danny","elektra","alexandra","stick"],"The Defenders stop the Hand.","u616"],
+["e-cerberus","Operation Cerberus exposed",2017,["pun1"],["frank","micro","billy_russo","karen"],"Frank destroys Cerberus.","u616"],
+["e-attilan","Fall of Attilan",2017,["inh"],["blackbolt","medusa","maximus","crystal"],"The Inhumans evacuate their moon city.","u616"],
+["e-roxxonrig","Roxxon rig explosion",2009,["cd"],["tyrone","tandy"],"Two children gain the powers of light and dark.","u616"],
+["e-pride","Pride exposed",2017,["run"],["alex_wilder","nico","karolina","jonah"],"Teens discover their parents' crimes.","u616"],
 ["e-hiveexile","Hive banished to Maveth (ancient HYDRA)",-1500,["aos3"],["hive"],"An early HYDRA cult worshipping the Inhuman Hive sends him through the Kree Monolith to Maveth. The date is unknown, so its timeline position is approximate.","u616"],
 ["e-hydra1839","HYDRA's Monolith rituals",1839,["aos3"],["malick"],"HYDRA's inner circle draws lots to send members through the Monolith to Hive.","u616"],
 ["e-tahiti","Coulson revived (T.A.H.I.T.I.)",2012,["aos1","av1"],["coulson","fury"],"Fury brings Coulson back with Kree-derived GH-325.","u616"],
@@ -193,6 +214,15 @@ exports.relations = [
 
 // [id, name, universe, region, description, titles, events]
 exports.places = [
+["hellskitchen","Hell's Kitchen","u616","Earth","Matt Murdock's Manhattan neighborhood.",["dd1","dd2","dd3","def","ddba1","ddba2"],["e-fiskfall"]],
+["harlem","Harlem","u616","Earth","Luke Cage's home, and Harlem's Paradise.",["lc1","lc2","ih"],[]],
+["midland","Midland Circle","u616","Earth","The Hand's skyscraper over a dragon's bones.",["def"],["e-midland"]],
+["seagate","Seagate Prison","u616","Earth","Prison where Luke Cage gained his powers.",["lc1"],[]],
+["kunlunplace","K'un-Lun","u616","Realm","Mystical city of the Iron Fist.",["if1","if2"],[]],
+["attilan","Attilan","u616","Cosmos","Hidden Inhuman city on the Moon.",["inh"],["e-attilan"]],
+["neworleans","New Orleans","u616","Earth","Cloak & Dagger's city.",["cd"],["e-roxxonrig"]],
+["darkforce","Darkforce dimension","u616","Realm","Dimension of Zero Matter and Cloak's powers.",["ac2","cd"],[]],
+["portland","Portland","u616","Earth","The Helstroms' home.",["helstrom"],[]],
 ["maveth","Maveth","u616","Cosmos","Desolate planet across the Kree Monolith where HYDRA's ancient cult banished Hive.",["aos2","aos3"],["e-hiveexile","e-hydra1839"]],
 ["afterlifeplace","Afterlife","u616","Earth","Hidden Inhuman valley in Asia.",["aos2"],["e-afterlife"]],
 ["playground","The Playground","u616","Earth","S.H.I.E.L.D.'s secret base under Coulson.",["aos2","aos3"],[]],
@@ -257,6 +287,7 @@ exports.relations.push(
 
 // Lore links between any two nodes: [nodeId, nodeId, label]
 exports.assoc = [
+["o-hand","p-kunlunplace","Exiled from"],["o-hand","p-midland","Headquarters"],["o-hand","ev-e-midland","Defeated"],["o-defenders","ev-e-midland","Formed"],["s-inhuman","p-attilan","Royal city"],["s-kree","p-attilan","Kree-made Inhumans"],["o-roxxon","ev-e-roxxonrig","Responsible"],["o-roxxon","t-im1","Rival of Stark Industries"],["o-leviathan","o-redroom","Early Widow program"],["o-ssr","ev-e-leviathan","Investigated"],["o-fiskorg","ev-e-fiskfall","Defeated"],["p-darkforce","c-tyrone","Source of Cloak's power"],["p-darkforce","c-whitney","Zero Matter source"],
 ["o-kree","p-hala","Capital"],["s-kree","o-kree","Rules"],["o-kree","c-supreme","Ruled by"],
 ["s-kree","s-inhuman","Created the Inhumans by experimenting on early humans"],["s-kree","s-skrull","Kree–Skrull War"],
 ["s-kree","i-monolith","Kree-made portal"],["s-kree","i-terrigen","Kree technology"],["s-kree","i-gh325","Derived from Kree blood"],["s-kree","p-maveth","Reached through Kree Monolith"],
@@ -271,3 +302,9 @@ exports.assoc = [
 ["s-celestial","p-knowhere","Inside a Celestial's head"],["s-celestial","p-celisland","Tiamut's body"],["s-celestial","p-egoplanet","Ego's body"]
 ];
 exports.relations.push(["carol","yonrogg","enemy","Former mentor"],["carol","marvell","mentor","Mentor"],["ronan","thanos","ally","Uneasy alliance"],["ronan","korath","ally","Lieutenant"],["ronan","nebula","ally","Allies"],["carol","supreme","enemy","Destroyed it"],["yonrogg","supreme","ally","Serves"]);
+
+exports.relations.push(["matt","foggy","ally","Best friends"],["matt","karen","romance","Love"],["matt","elektra","romance","Old love"],["matt","stick","mentor","Mentor"],["elektra","stick","mentor","Mentor"],
+["jessica","luke","romance","Love"],["jessica","trish","family","Adoptive sisters"],["jessica","kilgrave","enemy","Abuser"],["luke","danny","ally","Heroes for hire"],["danny","colleen","romance","Love"],["danny","davos","enemy","Brothers turned rivals"],
+["luke","diamondback","family","Half-brothers"],["mariah","cottonmouth","family","Cousins"],["frank","billy_russo","enemy","Betrayer"],["frank","micro","ally","Partners"],["frank","karen","ally","Friends"],
+["matt","bullseye","enemy","Nemesis"],["fisk","bullseye","ally","Handler"],["peggy","jarvis","ally","Partners"],["peggy","sousa","romance","Love"],["howard","jarvis","ally","Butler"],
+["blackbolt","medusa","romance","Spouses"],["blackbolt","maximus","family","Brothers"],["medusa","crystal","family","Sisters"],["karolina","jonah","family","Father"],["tyrone","tandy","ally","Partners"],["daimon","ana","family","Siblings"],["matt","jessica","ally","Defenders"]);
