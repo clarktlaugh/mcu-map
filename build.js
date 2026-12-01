@@ -1,16 +1,22 @@
 const fs = require('fs');
-const T = require('./data/titles.js');
-const C = [...require('./data/chars1.js'), ...require('./data/chars2.js'), ...require('./data/chars3.js'), ...require('./data/chars4.js'), ...require('./data/chars5.js')];
+const P = require('./data/patches.js');
+const T = [...require('./data/titles.js'), ...require('./data/titles2.js')];
+const C = [...require('./data/chars1.js'), ...require('./data/chars2.js'), ...require('./data/chars3.js'), ...require('./data/chars4.js'), ...require('./data/chars5.js'), ...require('./data/chars6.js')];
 const E = require('./data/enrich.js');
 const M = require('./data/misc.js');
 const err = [];
 const titles = T.map(([id, n, kind, rel, phase, year, u, syn]) => ({ id, n, kind, rel, phase, year, u, syn }));
+for (const [k,v] of Object.entries(P.titles)) { const t=titles.find(t=>t.id===k); if(!t) err.push('patch title '+k); else Object.assign(t,v); }
 const tId = new Set(titles.map(t => t.id));
 const cId = new Set();
 for (const c of C) { if (cId.has(c.id)) err.push('dup char ' + c.id); cId.add(c.id); Object.assign(c, E[c.id] || {}); }
 delete C.homes;
 for (const [k,m] of Object.entries(E.apadd)) Object.assign(C.find(c=>c.id===k).ap, m);
 for (const [k,a] of Object.entries(E.affadd)) { const c=C.find(c=>c.id===k); a.forEach(x=>c.aff.includes(x)||c.aff.push(x)); }
+for (const [k,v] of Object.entries(P.chars)) { const c=C.find(c=>c.id===k); if(!c) err.push('patch char '+k); else { const {vr,...rest}=v; Object.assign(c,rest); if(vr) c.vr=[...(c.vr||[]),...vr]; } }
+for (const [k,m] of Object.entries(P.apadd)) { const c=C.find(c=>c.id===k); if(!c) err.push('patch ap '+k); else Object.assign(c.ap,m); }
+for (const [k,a] of Object.entries(P.affadd)) { const c=C.find(c=>c.id===k); a.forEach(x=>c.aff.includes(x)||c.aff.push(x)); }
+for (const [k,u] of Object.entries(P.homes)) { const c=C.find(c=>c.id===k); if(!c) err.push('patch home '+k); else c.home=u; }
 for (const [k,u] of Object.entries(E.homes)) { if(!cId.has(k)) err.push('home '+k); C.find(c=>c.id===k).home=u; }
 for (const k of Object.keys(E)) if (!['homes','apadd','affadd'].includes(k) && !cId.has(k)) err.push('enrich unknown ' + k);
 const sp = new Set(M.species.map(s => s[0])), og = new Set(M.orgs.map(o => o[0])), un = new Set(M.universes.map(u => u[0]));

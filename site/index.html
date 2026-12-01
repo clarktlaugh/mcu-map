@@ -215,9 +215,9 @@ const TYPES={t:['Titles','#ff5a5f'],c:['Characters','#c9f6ff'],v:['Variants','#7
 const GLY={t:'<rect x="2" y="2" width="8" height="8" rx="1"/>',c:'<circle cx="6" cy="6" r="5"/>',v:'<circle cx="6" cy="6" r="4.3" fill="none" stroke="C" stroke-width="1.6" stroke-dasharray="2 1.4"/>',ev:'<path d="M6 0L11 6L6 12L1 6Z"/>',o:'<path d="M6 .5L10.8 3.2V8.8L6 11.5L1.2 8.8V3.2Z"/>',s:'<path d="M6 1L11.5 11H.5Z"/>',i:'<path d="M3 1H9L11.5 4.2L6 11.5L.5 4.2Z"/>',p:'<path d="M6 11.8L1.6 5.2A4.6 4.6 0 1 1 10.4 5.2Z"/>',u:'<circle cx="6" cy="6" r="4.2" fill="none" stroke="C" stroke-width="2.4"/>'};
 const glyph=(t,c)=>`<svg class="gl" viewBox="0 0 12 12" fill="${c}" aria-hidden="true">${GLY[t].replace(/"C"/g,'"'+c+'"')}</svg>`;
 const ONE={t:'Title',c:'Character',v:'Variant',ev:'Event',o:'Organization',s:'Species',i:'Artifact',p:'Place',u:'Universe'};
-const KSHORT={film:'Film',series:'Disney+',abc:'ABC',netflix:'Netflix',hulu:'Hulu',freeform:'Freeform',special:'Special',animated:'Animated'};
+const KSHORT={film:'Film',series:'Disney+',abc:'ABC',netflix:'Netflix',hulu:'Hulu',freeform:'Freeform',special:'Special',animated:'Animated',short:'Short'};
 const LINKS={ap:'Appearances',aff:'Teams',sp:'Species',rel:'Relationships',ev:'Events',it:'Artifacts',loc:'Places',lore:'Lore',mv:'Multiverse'};
-const KIND={film:'Film',series:'Disney+ series',abc:'ABC series',netflix:'Netflix series',hulu:'Hulu series',freeform:'Freeform series',special:'Special',animated:'Animated'};
+const KIND={film:'Film',series:'Disney+ series',abc:'ABC series',netflix:'Netflix series',hulu:'Hulu series',freeform:'Freeform series',special:'Special',animated:'Animated',short:'Short'};
 const PAL=['#ff5c5c','#4cc9f0','#f5c542','#7bd88f','#c77dff','#ff9f1c','#4895ef','#f72585','#2ec4b6','#e9c46a','#b5e48c','#ff8fab'];
 const mobile=()=>matchMedia('(max-width:760px)').matches;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -340,7 +340,7 @@ function applyLayout(){
  nodes.forEach(n=>{n.fx=n.fy=n.fz=undefined;n.tx=null});
  if(st.layout==='timeline'){
   const s=seq(),W=30,off=s.length*W/2,pos={};
-  const lane={film:0,series:70,abc:-140,netflix:-210,hulu:-280,freeform:-280,special:-70,animated:140};
+  const lane={film:0,series:70,abc:-140,netflix:-210,hulu:-280,freeform:-280,special:-70,animated:140,short:210};
   s.forEach((n,i)=>{pos[n.id]=i*W-off;
    if(n.type==='t'){n.fx=pos[n.id];n.fy=lane[n.d.kind];n.fz=n.d.u==='u616'?0:n.d.u==='utva'?180:-180}
    else{n.fx=pos[n.id];n.fy=-170;n.fz=n.d.u==='u616'?0:-180}});
@@ -526,7 +526,7 @@ function renderDetail(n){
  const el=$('#detail');let h='';const nb=adj[n.id];
  const of=(t,cat)=>nb.filter(([o,l])=>N[o].type===t&&(!cat||l.cat===cat));
  if(n.type==='t'){const t=n.d;
-  h=head(n,`<div class="meta"><span>Released ${fmtDate(t.rel)}</span><span>Phase ${t.phase}</span><span>Set ${yr(t.year)}</span></div>`)+'<div class="dbody">';
+  h=head(n,`<div class="meta"><span>Released ${fmtDate(t.rel)}</span><span>Phase ${t.phase}</span><span>Set ${yr(t.year)}</span>${['abc','netflix','hulu','freeform'].includes(t.kind)?'<span>Marvel Television · canon status debated</span>':''}${t.rel>'2026-12-01'?'<span>Not yet released</span>':''}</div>`)+'<div class="dbody">';
   h+=`<h4>SYNOPSIS</h4><p>${esc(t.syn)}</p><h4>REALITY</h4>${chips(['u-'+t.u])}`;
   const cs=of('c','ap').sort((a,b)=>/^(Lead|Co-lead)/.test(b[1].label)-/^(Lead|Co-lead)/.test(a[1].label)||N[b[0]].deg-N[a[0]].deg);
   h+=`<h4>CHARACTERS & WHAT THEY CONTRIBUTE (${cs.length})</h4>`+cs.map(([o,l])=>`<button class="row" data-id="${o}"><b>${dot(N[o])}${esc(N[o].name)}${N[o].alias?`<small>${esc(N[o].alias)}</small>`:''}</b><span>${esc(l.label)}</span></button>`).join('');

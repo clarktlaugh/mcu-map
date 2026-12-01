@@ -308,3 +308,67 @@ exports.relations.push(["matt","foggy","ally","Best friends"],["matt","karen","r
 ["luke","diamondback","family","Half-brothers"],["mariah","cottonmouth","family","Cousins"],["frank","billy_russo","enemy","Betrayer"],["frank","micro","ally","Partners"],["frank","karen","ally","Friends"],
 ["matt","bullseye","enemy","Nemesis"],["fisk","bullseye","ally","Handler"],["peggy","jarvis","ally","Partners"],["peggy","sousa","romance","Love"],["howard","jarvis","ally","Butler"],
 ["blackbolt","medusa","romance","Spouses"],["blackbolt","maximus","family","Brothers"],["medusa","crystal","family","Sisters"],["karolina","jonah","family","Father"],["tyrone","tandy","ally","Partners"],["daimon","ana","family","Siblings"],["matt","jessica","ally","Defenders"]);
+
+// ---- December 2026 review pass ----
+exports.universes.push(["usony","Sony's Spider-Man Universe","Home of Eddie Brock and Venom, briefly pulled into the MCU."]);
+exports.species.push(
+["chitauri","Chitauri","Cybernetic army Thanos lent to Loki for the Battle of New York."],
+["darkelf","Dark Elf","Ancient people of Svartalfheim led by Malekith."],
+["deviant","Deviant","Predators the Celestials created and the Eternals were sent to destroy."],
+["flerken","Flerken","Cat-like aliens with pocket dimensions in their mouths."],
+["symbiote","Symbiote","Alien organisms that bond with a host, like Venom."],
+["dwarf","Dwarf","The giant smiths of Nidavellir."]);
+exports.orgs.push(
+["dodc","Department of Damage Control","agency","U.S. agency created with Stark to clean up after superhuman events. It grew into a force that hunts and imprisons powered people, and under William Metzger it experimented on them."],
+["aim","Advanced Idea Mechanics (A.I.M.)","company","Aldrich Killian's think tank behind Extremis."],
+["nova","Nova Corps","agency","Xandar's military and police force."],
+["flagsmashers","Flag Smashers","org","Blip-displaced radicals led by Karli Morgenthau."],
+["tracksuit","Tracksuit Mafia","org","New York gang run by Maya Lopez for Wilson Fisk."]);
+exports.places.push(
+["tower","Avengers Tower / the Watchtower","u616","Earth","Stark's Manhattan tower, Avengers headquarters until 2016, later bought by Valentina.",["av1","av2","cap2","spm1","hawk","tbolts"],["e-nyc","e-sentry"]],
+["compound","Avengers Compound","u616","Earth","The Avengers' upstate New York base, destroyed by Thanos.",["av2","ant1","cap3","spm1","av3","av4"],["e-earth"]],
+["sanctum","New York Sanctum","u616","Earth","Doctor Strange's home at 177A Bleecker Street.",["ds1","thor3","av3","spm3","ds2"],["e-forget"]],
+["morag","Morag","u616","Cosmos","Abandoned planet where the Power Stone was hidden.",["gotg1","av4"],["e-heist"]],
+["svartalfheim","Svartalfheim","u616","Cosmos","The Dark World, home of the Dark Elves.",["thor2"],["e-convergence"]],
+["dodcsite","Damage Control facility","u616","Earth","Where the DODC held and experimented on powered people.",["spm4","msm"],["e-dodc"]]);
+exports.items.push(
+["pym","Pym Particles","Hank Pym's subatomic particles that shrink or grow matter; they made the Time Heist possible.",["ant1","cap3","ant2","av4","ant3"],["hank","scott","hope","janet","cross","cassie"]],
+["serum","Super Soldier Serum","Erskine's formula and its many imitations.",["cap1","ih","cap2","cap3","fws","bw","tbolts","os4"],["steve","bucky","redskull","abom","isaiah","walker","karli","alexei","bruce"]],
+["extremis","Extremis","A.I.M.'s unstable regenerative virus.",["im3"],["killian","pepper","tony"]],
+["herb","Heart-shaped herb","Vibranium-mutated plant that grants the Black Panther's powers.",["bp1","bp2"],["tchalla","killmonger","shuri","tchaka"]],
+["arc","Arc reactor","Clean energy source that powered Tony's heart and armor.",["im1","im2","av1","im3"],["tony","stane","vanko","howard"]],
+["necrosword","All-Black the Necrosword","God-killing blade that corrupts its wielder.",["thor4"],["gorr"]],
+["cloak","Cloak of Levitation","Sentient relic that chose Strange.",["ds1","av3","ds2","spm3"],["strange"]],
+["ebonyblade","Ebony Blade","Cursed sword of Dane Whitman's family.",["eter"],["dane"]],
+["staffofone","Staff of One","Minoru family staff that casts any spell once.",["run","run2","run3"],["nico"]],
+["diviner","Kree Diviner","Obelisk holding Terrigen that kills non-Inhumans who touch it.",["aos1","aos2"],["daisy","raina","whitehall","trip","coulson"]]);
+exports.events.push(
+["e-harlem","Battle of Harlem",2010,["ih"],["bruce","abom","ross","sterns"],"Hulk defeats the Abomination.","u616"],
+["e-expo","Stark Expo attack",2011,["im2"],["tony","rhodey","vanko","hammer","natasha","pepper"],"Vanko turns Hammer's drones on the Stark Expo.","u616"],
+["e-mandarin","The Mandarin hoax and Extremis",2012,["im3","os5"],["tony","killian","trevor","pepper","rhodey"],"Killian's Extremis soldiers hide behind an invented terrorist.","u616"],
+["e-convergence","The Convergence",2013,["thor2"],["thor","jane","malekith","loki","frigga","selvig","darcy"],"The Nine Realms align and Malekith strikes.","u616"],
+["e-redroom","Fall of the Red Room",2016,["bw"],["natasha","yelena","alexei","melina","dreykov","taskmaster"],"Natasha's family frees the Widows.","u616"],
+["e-unsnap","The Blip reversed",2023,["av4"],["bruce","tony","steve","clint"],"Bruce uses the Nano Gauntlet to bring back everyone lost in the Snap.","u616"],
+["e-ammit","Ammit freed in Cairo",2025,["mk"],["marc","khonshu","harrow","layla"],"Moon Knight and the Scarlet Scarab stop Ammit.","u616"],
+["e-ultravision","Ultron's return and UltraVision",2027,["vq"],["vision","ultron","tommy","billy","jocasta","horton","paladin","doom"],"Vision traps Ultron in a sitcom world; Doom finds Wanda.","u616"],
+["e-dodc","Damage Control exposed",2028,["spm4","encore"],["peter","jean","metzger","frank","bruce","ned","mj"],"Peter uncovers the DODC's experiments on powered people.","u616"],
+["e-incursions","Universes begin to collide",null,["encore","av5"],["loki","doom","steve","peggy"],"The TVA watches universes collide as Doom makes his move; Loki seeks out Steve Rogers.","utva"]);
+exports.assoc.push(
+["o-dodc","t-spm1","Takes over Toomes's salvage job"],["o-dodc","t-spm3","Arrests Peter's circle"],["o-dodc","t-msm","Hunts Kamala"],["o-dodc","t-shulk","Runs the supermax prison"],["o-dodc","t-wman","Monitors Simon"],["o-dodc","t-spm4","The true villain"],["o-dodc","o-stark","Founded with Stark Industries"],["o-dodc","ev-e-dodc","Exposed"],["o-dodc","p-dodcsite","Black site"],
+["o-aim","i-extremis","Developer"],["o-aim","ev-e-mandarin","Behind the hoax"],["o-nova","p-xandar","Defends"],["o-nova","ev-e-xandar","Fights Ronan"],["o-nova","t-gotg1","Major faction"],
+["o-flagsmashers","t-fws","Antagonists"],["o-flagsmashers","i-serum","Stolen doses"],["o-tracksuit","t-hawk","Antagonists"],["o-tracksuit","c-maya","Leader"],["o-tracksuit","o-fiskorg","Works for Fisk"],
+["s-chitauri","ev-e-nyc","Invading army"],["s-chitauri","t-av1","Invaders"],["s-chitauri","c-thanos","Serve Thanos"],["s-chitauri","t-os3","Leftover weapon"],["s-deviant","t-eter","The Eternals' prey"],["s-deviant","s-celestial","Created by"],["s-darkelf","p-svartalfheim","Homeworld"],
+["i-serum","o-ssr","Project Rebirth"],["i-pym","ev-e-heist","Makes time travel possible"],["p-tower","o-avengers","Headquarters"],["p-tower","o-thunderbolts","The Watchtower"],["p-compound","o-avengers","Headquarters"],["p-sanctum","o-kamar","Sanctum"],
+["o-tva","ev-e-incursions","Observes"],["o-hand","t-spm4","A pardoned faction appears"]);
+exports.relations.push(
+["tommy","billy","family","Twin brothers"],["tommy","vision","family","Father"],["tommy","wanda","family","Mother"],["billy","vision","family","Father"],["pietro","wanda","family","Twins"],["ultron","horton","enemy","Modeled on; killed him"],["vision","jocasta","ally","Allies"],
+["jean","metzger","enemy","Killed her sister"],["peter","metzger","enemy","Exposed him"],["doom","franklin","enemy","Takes an interest"],["doom","wanda","enemy","Has found her"],
+["scott","cassie","family","Daughter"],["cross","hank","enemy","Protégé"],["tony","stane","enemy","Betrayed by"],["tony","killian","enemy","Snubbed him"],["hammer","vanko","ally","Uneasy partners"],
+["fury","hill","ally","Deputy"],["thor","sif","ally","Old friends"],["jane","darcy","ally","Friends"],["jane","selvig","mentor","Mentor"],["strange","mordo","enemy","Former ally"],["strange","christine","romance","Former love"],["strange","clea","ally","Recruited by"],
+["tchalla","nakia","romance","Love"],["tchalla","tchaka","family","Father"],["killmonger","klaue","enemy","Killed"],["carol","mariar","ally","Best friends"],["monica","mariar","family","Mother"],["fury","goose","ally","Lost an eye to"],
+["natasha","taskmaster","enemy","Hunted by"],["dreykov","taskmaster","family","Daughter"],["sam","torres","mentor","Partner"],["shang","katy","ally","Best friends"],["sersi","dane","romance","Partners"],["thena","gilgamesh","ally","Protector"],
+["marc","layla","romance","Spouses"],["marc","harrow","enemy","Enemy"],["agatha","rio","romance","Former lovers"],["bruce","skaar","family","Son"],["jen","titania","enemy","Rival"],["talos","giah","family","Daughter"],["gravik","giah","enemy","Killed by"],
+["kang","ravonna","ally","Former partner"],["mobius","ob","ally","Colleagues"],["mobius","b15","ally","Colleagues"],["logan","x23","family","Daughter figure"],["deadpool","paradox","enemy","Enemy"],
+["fisk","vanessa","romance","Spouses"],["matt","heather","romance","Partner"],["frank","curtis","ally","Friends"],["frank","gnucci","enemy","Killed her son"],["simon","kovak","ally","Director"],["trevor","cleary","enemy","Handler"],
+["riri","natalie","ally","Best friend"],["riri","zeke","ally","Ally turned enemy"],["reed","franklin","family","Son"],["sue","franklin","family","Son"],["quill","kraglin","ally","Crewmates"],["thor","love","family","Adopted daughter"],["gorr","love","family","Daughter"],
+["daisy","trip","ally","Teammates"],["bobbi","lhunter","romance","Ex-spouses"],["coulson","deathlok","ally","Ally"],["gert","chase","romance","Love"],["nico","lefay","enemy","Enemy"],["peter","jjj","enemy","Hounded by"]);
