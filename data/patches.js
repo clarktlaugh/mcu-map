@@ -18,6 +18,7 @@ billy:{h:"Using his magic to hide, he joined Agatha's coven on the Witches' Road
 peter:{st:"Alive; Ned is starting to remember",h:"Recruited by Tony Stark at 15 and mentored by him. Dusted on Titan, returned, and mourned Tony. Exposed by Mysterio, he asked Strange to erase that, causing a multiverse breach. After May's death he had Strange make the entire world forget Peter Parker. Four years on, his body began mutating; he mistook Jean Grey for a villain, then exposed Damage Control's William Metzger and took a bullet to save her."},
 bruce:{st:"Alive; in an underground lab",h:"A fugitive from Ross, then a founding Avenger. Was stuck as Hulk for two years on Sakaar. After the Snap he merged his intellect with the Hulk's body into 'Professor Hulk', snapped half of life back with the Nano Gauntlet (scarring his arm), and later met his son Skaar. Jean Grey's powers forced a savage Hulk transformation in 2028, his first in years; afterwards he worked underground on a new gamma treatment."},
 doom:{},
+blade:{vr:[["uzombie","Blade Knight","Blade as Khonshu's avatar in the zombie reality.",["mz"]]]},
 deadpool:{vr:[["uvoid","Nicepool","A gentle Deadpool variant living in the Void with Dogpool; Wade uses him as a shield.",["dpw"]],["uvoid","Dogpool (Mary Puppins)","A canine Deadpool variant Wade adopts.",["dpw"]],["uvoid","Deadpool Corps","Lady Deadpool, Kidpool, Headpool and dozens more variants sent after Wade and Logan.",["dpw"]]]},
 logan:{vr:[["u10005","Logan (Earth-10005)","Wade's universe's Wolverine, its 'anchor being', who died; his death is why the timeline is decaying.",["dpw"]]]},
 xavier838:{vr:[["u10005","Charles Xavier (legacy X-Men)","Patrick Stewart's Xavier is in the announced cast of Avengers: Doomsday.",["av5"]]]}
@@ -62,5 +63,8 @@ wong:{},frank:{},
 maya:{},
 doom:{encore:"New credits scenes: breaches a military bunker and forges his mask."}
 };
-exports.affadd = { loki:["tva"] };
+exports.affadd = { loki:["tva","revengers"], thor:["revengers"], bruce:["revengers"], valkyrie:["revengers"], korg:["revengers"], okoye:["midnightangels"],
+ vulture:["bestman"], jjj:["dailybugle"], jen:["glkh"], karen:["bulletin"], bb:["bulletin"], gnucci:["gnuccifam"], scott:["xcon"], sue:["futurefoundation"], goblin:["oscorp"],
+ daisy:["secretwarriors"], yoyo:["secretwarriors"], lincoln:["secretwarriors"], garrett:["centipede"], raina:["centipede"], deathlok:["centipede"], sif:["warriors3"],
+ hammer:[], dey:[], gargan:[], najma:[], kamran:[], titania:[], jessica:["igh"], alisa:["igh"], ivanov:["watchdogs"], kraglin:[], maw:[], sidewinder:[] };
 exports.homes = { pyro:"uvoid", sabretooth:"uvoid", juggernaut:"uvoid", alioth:"uvoid", electro:"unwh", sandman:"unwh", lizard:"unwh", eddie:"usony", x23:"uvoid", gambit:"uvoid", blade:"uvoid", paradox:"utva", ravonna:"utva", minutes:"utva", ob:"utva", b15:"utva", magneto:"u10005", mystique:"u10005", nightcrawler:"u10005", cyclops:"u10005", beast:"umarvels", doom:"u616" };

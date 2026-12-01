@@ -1,7 +1,7 @@
 const fs = require('fs');
 const P = require('./data/patches.js');
 const T = [...require('./data/titles.js'), ...require('./data/titles2.js')];
-const C = [...require('./data/chars1.js'), ...require('./data/chars2.js'), ...require('./data/chars3.js'), ...require('./data/chars4.js'), ...require('./data/chars5.js'), ...require('./data/chars6.js')];
+const C = [...require('./data/chars1.js'), ...require('./data/chars2.js'), ...require('./data/chars3.js'), ...require('./data/chars4.js'), ...require('./data/chars5.js'), ...require('./data/chars6.js'), ...require('./data/chars7.js')];
 const E = require('./data/enrich.js');
 const M = require('./data/misc.js');
 const err = [];
@@ -15,7 +15,7 @@ for (const [k,m] of Object.entries(E.apadd)) Object.assign(C.find(c=>c.id===k).a
 for (const [k,a] of Object.entries(E.affadd)) { const c=C.find(c=>c.id===k); a.forEach(x=>c.aff.includes(x)||c.aff.push(x)); }
 for (const [k,v] of Object.entries(P.chars)) { const c=C.find(c=>c.id===k); if(!c) err.push('patch char '+k); else { const {vr,...rest}=v; Object.assign(c,rest); if(vr) c.vr=[...(c.vr||[]),...vr]; } }
 for (const [k,m] of Object.entries(P.apadd)) { const c=C.find(c=>c.id===k); if(!c) err.push('patch ap '+k); else Object.assign(c.ap,m); }
-for (const [k,a] of Object.entries(P.affadd)) { const c=C.find(c=>c.id===k); a.forEach(x=>c.aff.includes(x)||c.aff.push(x)); }
+for (const [k,a] of Object.entries(P.affadd)) { const c=C.find(c=>c.id===k); if(!c){err.push('patch aff '+k);continue;} a.forEach(x=>c.aff.includes(x)||c.aff.push(x)); }
 for (const [k,u] of Object.entries(P.homes)) { const c=C.find(c=>c.id===k); if(!c) err.push('patch home '+k); else c.home=u; }
 for (const [k,u] of Object.entries(E.homes)) { if(!cId.has(k)) err.push('home '+k); C.find(c=>c.id===k).home=u; }
 for (const k of Object.keys(E)) if (!['homes','apadd','affadd'].includes(k) && !cId.has(k)) err.push('enrich unknown ' + k);

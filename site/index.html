@@ -538,7 +538,7 @@ function renderDetail(n){
   h=head(n,`${c.a?`<div class="al">${esc(c.a)}</div>`:''}<div class="meta"><span>${esc(c.st||'')}</span></div>`)+'<div class="dbody">';
   h+=`<h4>SPECIES / RACE</h4>${chips(c.sp.map(s=>'s-'+s))}`;
   if(c.aff.length)h+=`<h4>TEAMS, AGENCIES & NATIONS</h4>${chips(c.aff.map(s=>'o-'+s))}`;
-  h+=`<h4>HOW THEY BECAME WHO THEY ARE</h4><p>${esc(c.o)}</p><h4>HISTORY</h4><p>${esc(c.h)}</p><h4>ABILITIES</h4><p>${esc(c.ab)}</p>`;
+  h+=(c.o?`<h4>${c.ab?'HOW THEY BECAME WHO THEY ARE':'WHO THEY ARE'}</h4><p>${esc(c.o)}</p>`:'')+(c.h?`<h4>HISTORY</h4><p>${esc(c.h)}</p>`:'')+(c.ab?`<h4>ABILITIES</h4><p>${esc(c.ab)}</p>`:'');
   const ts=sortT(Object.keys(c.ap).map(t=>'t-'+t));
   h+=`<h4>APPEARANCES · ${st.order==='chrono'?'IN-UNIVERSE ORDER':'RELEASE ORDER'} (${ts.length})</h4>`+ts.map(t=>`<button class="row" data-id="${t.id}"><b>${dot(t)}${esc(t.name)}<small>${st.order==='chrono'?yr(t.d.year):t.d.rel.slice(0,4)}</small></b><span>${esc(c.ap[t.d.id])}</span></button>`).join('');
   h+=`<h4>HOME REALITY</h4>${chips(['u-'+n.home])}`;
