@@ -1,4 +1,7 @@
 exports.species = [
+["inhuman","Inhuman","Humans whose ancestors were genetically altered by the Kree. Terrigen mist triggers Terrigenesis, unlocking powers."],
+["chronicom","Chronicom","Synthetic beings from Chronyca-2 who calculate time."],
+["lmd","Life Model Decoy","Lifelike androids built by Holden Radcliffe and S.H.I.E.L.D."],
 ["human","Human","Ordinary Homo sapiens, including skilled people without powers."],
 ["enhanced","Enhanced human","Humans altered by serums, gamma radiation, cosmic rays, Infinity Stones, experiments or accidents."],
 ["mutant","Mutant","Born with an X-gene that gives powers. Kamala Khan and Namor are the first confirmed in the main MCU."],
@@ -31,9 +34,11 @@ exports.species = [
 
 // [id, name, kind, description]
 exports.orgs = [
+["accusers","Accuser Corps","org","Kree enforcers of judgment; Ronan's order."],
+["afterlife","Afterlife","org","Hidden sanctuary that guided new Inhumans through Terrigenesis, led by Jiaying."],
 ["avengers","Avengers","team","Earth's Mightiest Heroes, assembled by Nick Fury in 2012; scattered after Civil War and Endgame."],
 ["shield","S.H.I.E.L.D.","agency","Strategic Homeland Intervention, Enforcement and Logistics Division, founded by Peggy Carter and Howard Stark; fell to HYDRA exposure in 2014."],
-["hydra","HYDRA","org","Nazi science cult led by the Red Skull, later hidden within S.H.I.E.L.D."],
+["hydra","HYDRA","org","Began in ancient times as a cult worshipping the Inhuman Hive. Reborn as the Red Skull's Nazi science division, it later grew inside S.H.I.E.L.D."],
 ["ssr","Strategic Scientific Reserve","agency","WWII Allied science division, predecessor of S.H.I.E.L.D."],
 ["commandos","Howling Commandos","team","Steve Rogers's WWII unit."],
 ["stark","Stark Industries","company","Tony Stark's company; once an arms giant."],
@@ -58,7 +63,7 @@ exports.orgs = [
 ["usarmy","U.S. Army","agency","Ross's command when he hunted Banner."],
 ["usaf","U.S. Air Force","agency","Carol Danvers and James Rhodes's service."],
 ["starforce","Starforce","team","Kree elite unit led by Yon-Rogg."],
-["kree","Kree Empire","nation","The Kree interstellar empire."],
+["kree","Kree Empire","nation","Militaristic interstellar empire ruled from Hala by the Supreme Intelligence, later by Dar-Benn. It fought a long war with the Skrulls, and in prehistory experimented on humans, creating the Inhumans."],
 ["skrull-res","Skrull Resistance","org","Talos's refugees and Gravik's rebels."],
 ["sabre","S.A.B.E.R.","agency","Fury's orbital defense station."],
 ["eternals","Eternals","team","Arishem's ten immortal guardians."],
@@ -89,6 +94,15 @@ exports.universes = [
 
 // [id, name, year, titles, chars, description, universe]
 exports.events = [
+["e-hiveexile","Hive banished to Maveth (ancient HYDRA)",-1500,["aos3"],["hive"],"An early HYDRA cult worshipping the Inhuman Hive sends him through the Kree Monolith to Maveth. The date is unknown, so its timeline position is approximate.","u616"],
+["e-hydra1839","HYDRA's Monolith rituals",1839,["aos3"],["malick"],"HYDRA's inner circle draws lots to send members through the Monolith to Hive.","u616"],
+["e-tahiti","Coulson revived (T.A.H.I.T.I.)",2012,["aos1","av1"],["coulson","fury"],"Fury brings Coulson back with Kree-derived GH-325.","u616"],
+["e-afterlife","Daisy's Terrigenesis and Afterlife",2014,["aos2"],["daisy","jiaying","cal","lincoln"],"Daisy transforms and finds her family.","u616"],
+["e-terrigenout","Terrigen outbreak",2015,["aos3"],["daisy","lincoln","yoyo"],"Terrigen spreads through fish oil; Inhumans appear worldwide.","u616"],
+["e-hivewar","Hive's rise and Lincoln's sacrifice",2016,["aos3"],["hive","daisy","lincoln","coulson","malick","ward"],"Lincoln flies Hive into space.","u616"],
+["e-framework","The Framework",2017,["aos4"],["aida","radcliffe","fitz","coulson","daisy","melinda","robbie"],"The team is trapped in a virtual HYDRA world.","u616"],
+["e-lighthouse","Earth breaks; 2091 Lighthouse",2018,["aos5"],["talbot","daisy","deke","kasius","coulson"],"A time loop shows the Earth destroyed; the team breaks it.","u616"],
+["e-chronicomwar","Chronicom time war",1931,["aos6","aos7"],["sibyl","enoch","coulson","nmalick","daisy","melinda","mack"],"S.H.I.E.L.D. pursues the Chronicoms through the 20th century, creating a branched timeline.","u616"],
 ["e-ww2","HYDRA's war and Cap in the ice",1945,["cap1"],["steve","redskull","bucky","peggy","howard","zola"],"Steve stops the Red Skull's Tesseract-powered bombers and crashes in the Arctic.","u616"],
 ["e-pegasus","Pegasus engine explosion",1989,["cm1"],["carol"],"Carol absorbs the energy of the Tesseract-powered engine.","u616"],
 ["e-skrull95","The Skrull refugee alliance",1995,["cm1"],["carol","fury","talos"],"Carol turns on the Kree; Fury learns about aliens.","u616"],
@@ -133,6 +147,9 @@ exports.events = [
 
 // [id, name, description, titles, chars]
 exports.items = [
+["monolith","The Monolith","Kree portal stone that opens to Maveth; HYDRA built rituals around it.",["aos2","aos3"],["hive","simmons","fitz","malick"]],
+["terrigen","Terrigen crystals","Kree crystals whose mist triggers Terrigenesis in Inhumans.",["aos2","aos3"],["daisy","jiaying","lincoln","raina"]],
+["gh325","GH-325","Drug made from Kree blood that revived Coulson.",["aos1"],["coulson","daisy","garrett"]],
 ["space","Space Stone (Tesseract)","Infinity Stone of space; powered HYDRA, Carol, Loki's invasion.",["cap1","cm1","av1","av4","loki1"],["redskull","carol","loki","thanos"]],
 ["mind","Mind Stone","Housed in Loki's scepter, then Vision's forehead; empowered Wanda.",["av1","cap2","av2","av3"],["loki","wanda","vision","thanos"]],
 ["reality","Reality Stone (Aether)","Liquid stone that Malekith sought.",["thor2","av3","av4"],["jane","thanos","thor"]],
@@ -176,6 +193,11 @@ exports.relations = [
 
 // [id, name, universe, region, description, titles, events]
 exports.places = [
+["maveth","Maveth","u616","Cosmos","Desolate planet across the Kree Monolith where HYDRA's ancient cult banished Hive.",["aos2","aos3"],["e-hiveexile","e-hydra1839"]],
+["afterlifeplace","Afterlife","u616","Earth","Hidden Inhuman valley in Asia.",["aos2"],["e-afterlife"]],
+["playground","The Playground","u616","Earth","S.H.I.E.L.D.'s secret base under Coulson.",["aos2","aos3"],[]],
+["lighthouse","The Lighthouse","u616","Earth","Bunker where the last humans live under Kree rule in 2091.",["aos5","aos6"],["e-lighthouse"]],
+["framework","The Framework","u616","Realm","AIDA's virtual world where HYDRA rules.",["aos4"],["e-framework"]],
 ["nyc","New York City","u616","Earth","The MCU's most-attacked city: Chitauri invasion, Spider-Man's home, Fisk's City Hall, the Void.",["av1","ds1","spm1","spm3","hawk","av4","ds2","ddba1","ddba2","pun","spm4","tbolts"],["e-nyc","e-forget","e-mayor","e-sentry","e-ddba2"]],
 ["dc","Washington, D.C.","u616","Earth","Home of the Triskelion and the White House; Red Hulk's rampage.",["cap2","cap4"],["e-insight","e-redhulk"]],
 ["malibu","Malibu & Los Angeles","u616","Earth","Tony's cliffside mansion, Jen's law office, and Hollywood soundstages.",["im1","im3","shulk","wman"],["e-wonderman"]],
@@ -226,3 +248,26 @@ exports.places = [
 ["nyc838","New York (Earth-838)","u838","Earth","Illuminati headquarters.",["ds2"],[]],
 ["baxter","Baxter Building (Earth-828)","u828","Earth","Fantastic Four headquarters.",["ff1"],["e-galactus"]]
 ];
+exports.relations.push(
+["coulson","melinda","romance","Closest friends"],["coulson","daisy","mentor","Mentor"],["coulson","fury","mentor","Mentor"],["fitz","simmons","romance","Spouses"],
+["daisy","jiaying","family","Mother"],["daisy","cal","family","Father"],["daisy","lincoln","romance","Love"],["ward","daisy","enemy","Betrayer"],
+["ward","garrett","mentor","Mentor"],["hive","malick","ally","Worshipper"],["malick","nmalick","family","Brothers"],["mack","yoyo","romance","Love"],
+["deke","fitz","family","Grandson"],["deke","simmons","family","Grandson"],["aida","radcliffe","enemy","Creator"],["coulson","robbie","ally","Allies"],["coulson","ward","enemy","Killed"],["sibyl","enoch","enemy","Fellow Chronicoms"]
+);
+
+// Lore links between any two nodes: [nodeId, nodeId, label]
+exports.assoc = [
+["o-kree","p-hala","Capital"],["s-kree","o-kree","Rules"],["o-kree","c-supreme","Ruled by"],
+["s-kree","s-inhuman","Created the Inhumans by experimenting on early humans"],["s-kree","s-skrull","Kree–Skrull War"],
+["s-kree","i-monolith","Kree-made portal"],["s-kree","i-terrigen","Kree technology"],["s-kree","i-gh325","Derived from Kree blood"],["s-kree","p-maveth","Reached through Kree Monolith"],
+["o-kree","ev-e-pegasus","Mar-Vell's engine"],["o-kree","ev-e-skrull95","War with the Skrulls"],["o-kree","ev-e-xandar","Ronan defies the Kree–Xandar treaty"],["o-kree","ev-e-rifts","Dar-Benn's war"],["o-kree","ev-e-lighthouse","Kree rule humans in 2091"],["o-kree","ev-e-tahiti","Kree corpse's blood revives Coulson"],["o-kree","ev-e-afterlife","Kree-made Inhuman lineage"],
+["o-kree","p-lighthouse","Kree-controlled in 2091"],["o-kree","p-xandar","Old enemy, then treaty partner"],
+["o-kree","t-cm1","Major faction"],["o-kree","t-gotg1","Major faction"],["o-kree","t-mrv","Major faction"],["o-kree","t-aos1","Kree blood behind T.A.H.I.T.I."],["o-kree","t-aos2","Kree city and Diviner"],["o-kree","t-aos5","Kree overlords of 2091"],
+["s-skrull","o-skrull-res","Refugee resistance"],["s-skrull","t-cm1","Refugees"],["s-skrull","t-si","Invasion plot"],["s-skrull","t-mrv","Refugees on Tarnax"],
+["s-inhuman","o-afterlife","Inhuman sanctuary"],["s-inhuman","i-terrigen","Triggered by"],["s-inhuman","ev-e-terrigenout","Mass Terrigenesis"],
+["o-hydra","ev-e-hiveexile","Origins of HYDRA"],["o-hydra","ev-e-hydra1839","HYDRA ritual"],["o-hydra","i-monolith","Worshipped portal"],["o-hydra","c-hive","Ancient god"],["o-hydra","ev-e-ww2","Red Skull's HYDRA"],["o-hydra","ev-e-insight","HYDRA inside S.H.I.E.L.D."],
+["o-shield","ev-e-insight","Fall of S.H.I.E.L.D."],["o-shield","p-playground","Secret base"],["o-shield","ev-e-chronicomwar","Fights for its own history"],
+["s-asgardian","o-asgard","People of"],["s-asgardian","p-asgard","Homeworld"],["s-asgardian","p-newasgard","Refugee home"],["s-frost","p-jotunheim","Homeworld"],
+["s-celestial","p-knowhere","Inside a Celestial's head"],["s-celestial","p-celisland","Tiamut's body"],["s-celestial","p-egoplanet","Ego's body"]
+];
+exports.relations.push(["carol","yonrogg","enemy","Former mentor"],["carol","marvell","mentor","Mentor"],["ronan","thanos","ally","Uneasy alliance"],["ronan","korath","ally","Lieutenant"],["ronan","nebula","ally","Allies"],["carol","supreme","enemy","Destroyed it"],["yonrogg","supreme","ally","Serves"]);

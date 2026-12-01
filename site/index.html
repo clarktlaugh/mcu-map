@@ -187,7 +187,7 @@ select.sel{width:100%;height:40px;border-radius:var(--r);background:rgba(4,26,38
    <select class="sel" id="colorBy"><option value="type">Kind of thing</option><option value="species">Species / race</option><option value="aff">Team / agency / nation</option><option value="phase">Phase</option><option value="universe">Universe</option></select>
    <div class="legend" id="legend"></div>
    <button class="reset" id="reset">Reset view</button>
-   <p class="note">Drag to orbit, scroll or pinch to zoom, tap any point for its dossier. Realities puts each universe in its own bubble, with places grouped into Earth, Cosmos and Realms. Shapes: cube = title, sphere = character, wire sphere = variant, diamond = event, hexagon = team, pyramid = species, gem = artifact, pin = place, ring = universe. In-universe years are approximate; the 2026 titles released after mid-2026 have shorter write-ups.</p>
+   <p class="note">Drag to orbit, scroll or pinch to zoom, tap any point for its dossier. Realities puts each universe in its own bubble, with places grouped into Earth, Cosmos and Realms. Shapes: cube = title, sphere = character, wire sphere = variant, diamond = event, hexagon = team, pyramid = species, gem = artifact, pin = place, ring = universe. In-universe years are approximate. Includes Marvel Studios releases and ABC's Agents of S.H.I.E.L.D.; the 2026 titles released after mid-2026 have shorter write-ups.</p>
   </aside>
   <aside class="panel hud" id="detail" aria-live="polite"></aside>
   <div id="pathbox" class="hud"><p>Find how two things in the saga connect.</p><div class="pb"><div class="search" id="s2"><input id="pa" placeholder="From…" autocomplete="off"><div class="results" id="par"></div></div><div class="search" id="s3"><input id="pb" placeholder="To…" autocomplete="off"><div class="results" id="pbr"></div></div></div></div>
@@ -206,8 +206,8 @@ const TYPES={t:['Titles','#ff5a5f'],c:['Characters','#c9f6ff'],v:['Variants','#7
 const GLY={t:'<rect x="2" y="2" width="8" height="8" rx="1"/>',c:'<circle cx="6" cy="6" r="5"/>',v:'<circle cx="6" cy="6" r="4.3" fill="none" stroke="C" stroke-width="1.6" stroke-dasharray="2 1.4"/>',ev:'<path d="M6 0L11 6L6 12L1 6Z"/>',o:'<path d="M6 .5L10.8 3.2V8.8L6 11.5L1.2 8.8V3.2Z"/>',s:'<path d="M6 1L11.5 11H.5Z"/>',i:'<path d="M3 1H9L11.5 4.2L6 11.5L.5 4.2Z"/>',p:'<path d="M6 11.8L1.6 5.2A4.6 4.6 0 1 1 10.4 5.2Z"/>',u:'<circle cx="6" cy="6" r="4.2" fill="none" stroke="C" stroke-width="2.4"/>'};
 const glyph=(t,c)=>`<svg class="gl" viewBox="0 0 12 12" fill="${c}" aria-hidden="true">${GLY[t].replace(/"C"/g,'"'+c+'"')}</svg>`;
 const ONE={t:'Title',c:'Character',v:'Variant',ev:'Event',o:'Organization',s:'Species',i:'Artifact',p:'Place',u:'Universe'};
-const LINKS={ap:'Appearances',aff:'Teams',sp:'Species',rel:'Relationships',ev:'Events',it:'Artifacts',loc:'Places',mv:'Multiverse'};
-const KIND={film:'Film',series:'Series',special:'Special',animated:'Animated'};
+const LINKS={ap:'Appearances',aff:'Teams',sp:'Species',rel:'Relationships',ev:'Events',it:'Artifacts',loc:'Places',lore:'Lore',mv:'Multiverse'};
+const KIND={film:'Film',series:'Disney+ series',abc:'ABC series',special:'Special',animated:'Animated'};
 const PAL=['#ff5c5c','#4cc9f0','#f5c542','#7bd88f','#c77dff','#ff9f1c','#4895ef','#f72585','#2ec4b6','#e9c46a','#b5e48c','#ff8fab'];
 const mobile=()=>matchMedia('(max-width:760px)').matches;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,6 +244,7 @@ function build(){
  D.events.forEach(e=>{e[3].forEach(t=>link('ev-'+e[0],'t-'+t,'ev','Happens in'));e[4].forEach(c=>link('ev-'+e[0],'c-'+c,'ev','Involved'));if(e[6]!=='u616')link('ev-'+e[0],'u-'+e[6],'mv','Takes place in')});
  D.items.forEach(i=>{i[3].forEach(t=>link('i-'+i[0],'t-'+t,'it','Appears in'));i[4].forEach(c=>link('i-'+i[0],'c-'+c,'it','Wielded / held by'))});
  D.relations.forEach(r=>link('c-'+r[0],'c-'+r[1],'rel',r[3]+' ('+r[2]+')'));
+ (D.assoc||[]).forEach(a=>link(a[0],a[1],'lore',a[2]));
  (D.places||[]).forEach(p=>{add('p-'+p[0],'p',p[1],{d:{u:p[2],region:p[3],desc:p[4]}});link('p-'+p[0],'u-'+p[2],'loc','In');p[5].forEach(t=>link('p-'+p[0],'t-'+t,'loc','Setting'));p[6].forEach(e=>link('p-'+p[0],'ev-'+e,'loc','Where it happened'))});
  nodes.forEach(n=>{n.deg=adj[n.id].length;
   n.val=n.type==='t'?7:n.type==='u'?9:n.type==='o'||n.type==='s'?3+Math.min(n.deg,30)/6:n.type==='c'?1+Math.min(n.deg,40)/5:2.5;
@@ -318,8 +319,8 @@ function focus(){if(st.path)return new Set(st.path.nodes);if(st.sel)return new S
 function linkColor(l){
  const a=lid(l.source),b=lid(l.target);
  if(st.path){return st.path.links.has(l)?'#f5c542':'rgba(120,110,130,.05)'}
- if(st.sel){return a===st.sel||b===st.sel?({rel:'#ff8fab',mv:'#ff9f1c',loc:'#2ec4b6',ev:'#f5c542',aff:'#4cc9f0',sp:'#7bd88f',it:'#c77dff'}[l.cat]||'#ffd0d1'):'rgba(120,110,130,.04)'}
- return l.cat==='mv'?'rgba(122,240,255,.32)':l.cat==='loc'?'rgba(0,229,199,.2)':l.cat==='rel'?'rgba(255,143,171,.3)':'rgba(79,200,255,.13)';
+ if(st.sel){return a===st.sel||b===st.sel?({rel:'#ff8fab',mv:'#ff9f1c',loc:'#2ec4b6',lore:'#ffd27f',ev:'#f5c542',aff:'#4cc9f0',sp:'#7bd88f',it:'#c77dff'}[l.cat]||'#ffd0d1'):'rgba(120,110,130,.04)'}
+ return l.cat==='mv'?'rgba(122,240,255,.32)':l.cat==='loc'?'rgba(0,229,199,.2)':l.cat==='lore'?'rgba(255,210,127,.3)':l.cat==='rel'?'rgba(255,143,171,.3)':'rgba(79,200,255,.13)';
 }
 /* ---------- layout forces ---------- */
 let tgt=[];
@@ -329,7 +330,7 @@ function applyLayout(){
  nodes.forEach(n=>{n.fx=n.fy=n.fz=undefined;n.tx=null});
  if(st.layout==='timeline'){
   const s=seq(),W=30,off=s.length*W/2,pos={};
-  const lane={film:0,series:70,special:-70,animated:140};
+  const lane={film:0,series:70,abc:-140,special:-70,animated:140};
   s.forEach((n,i)=>{pos[n.id]=i*W-off;
    if(n.type==='t'){n.fx=pos[n.id];n.fy=lane[n.d.kind];n.fz=n.d.u==='u616'?0:n.d.u==='utva'?180:-180}
    else{n.fx=pos[n.id];n.fy=-170;n.fz=n.d.u==='u616'?0:-180}});
@@ -518,6 +519,7 @@ function renderDetail(n){
    const tc={};ms.forEach(m=>Object.keys(m.d.ap).forEach(t=>tc[t]=(tc[t]||0)+1));const top=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,10);
    if(top.length)h+=`<h4>MOST-FEATURED IN</h4>`+chips(top.map(([t])=>'t-'+t))}
  }
+ const lo=nb.filter(([o,l])=>l.cat==='lore');if(lo.length)h+=`<h4>LORE CONNECTIONS</h4>`+lo.map(([o,l])=>`<button class="row" data-id="${o}"><b>${dot(N[o])}${esc(N[o].name)}<small>${esc(ONE[N[o].type])}</small></b><span>${esc(l.label)}</span></button>`).join('');
  el.innerHTML=h+'</div>';el.classList.add('on');el.scrollTop=0;document.body.classList.add('sheet');
 }
 function renderPath(){
@@ -576,7 +578,7 @@ function chipSet(el,entries,set,onChange,colors){
 function controls(){
  const cnt=t=>nodes.filter(n=>n.type===t).length;
  chipSet($('#typeChips'),Object.entries(TYPES).map(([k,v])=>[k,`${v[0]} ${cnt(k)}`]),st.types,()=>refresh(st.layout!=='network'),Object.fromEntries(Object.entries(TYPES).map(([k,v])=>[k,v[1]])));
- chipSet($('#linkChips'),Object.entries(LINKS),st.links,()=>{refresh(false)},{ap:'#c8bed2',aff:'#4cc9f0',sp:'#7bd88f',rel:'#ff8fab',ev:'#f5c542',it:'#c77dff',loc:'#2ec4b6',mv:'#ff9f1c'});
+ chipSet($('#linkChips'),Object.entries(LINKS),st.links,()=>{refresh(false)},{ap:'#c8bed2',aff:'#4cc9f0',sp:'#7bd88f',rel:'#ff8fab',ev:'#f5c542',it:'#c77dff',loc:'#2ec4b6',lore:'#ffd27f',mv:'#ff9f1c'});
  chipSet($('#phaseChips'),[1,2,3,4,5,6].map(p=>[p,'Phase '+p]),st.phases,()=>refresh(st.layout!=='network'));
  chipSet($('#kindChips'),Object.entries(KIND),st.kinds,()=>refresh(st.layout!=='network'));
  const uc=$('#univChips');chipSet(uc,[['main','Earth-616'],['multi','Other realities']],st.univ,()=>refresh(st.layout!=='network'));
