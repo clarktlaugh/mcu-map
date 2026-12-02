@@ -1,0 +1,42 @@
+ammit: st "Destroyed with Harrow (shot by Jake Lockley)"; h add
+ayesha: o add "created by the High Evolutionary"
+blake(Daniel Blake): st Deceased - tortured and shot by Buck Cashman (ddba2)
+cashman: st Deceased - killed by Bullseye protecting Fisk
+angela: became the new White Tiger with Hector's amulet; joins Daredevil and Jessica
+blonsky: st "At Kamar-Taj"; h: returned to prison for breaking parole, Wong broke him out
+ego: h "Peter killed him" -> destroyed when the Guardians' bomb blew up his core
+ikaris: h "Secretly killed Ajak" -> "Secretly led Ajak to the Deviants, who killed her"
+heather: h add killed Muse; Fisk's Mental Health Commissioner; puts on Muse's mask (second Muse)
+highevo: st "Defeated (fate not shown)"
+galactus: h end: forced toward the portal by Sue and pushed through by Shalla-Bal, who went with him
+malick(Gideon): "killed by the Inhuman Lash" WRONG -> killed by Daisy under Hive's control
+jorani: "15th century" -> around 1400
+duquesne: h add convicted under Fisk, freed by Daredevil, left New York
+x5: h -> captured by Loki and Mobius, gave up Dox's plan; later sided with Renslayer and Miss Minutes, pruned Renslayer under Sylvie's enchantment
+everett: h add rescued by Okoye; later held captive and impersonated by a Skrull until G'iah freed him
+schmidt: st "Freed from Vormir once Thanos took the Soul Stone (2018)"
+toomes: st note pulled into another universe (Morbius)
+mbaku: h end -> "challenged for the throne at the end of Wakanda Forever and became king"; st "Alive; King of Wakanda"
+gnucci: st Alive; h "for killing her husband and three sons"
+gargan: st "In NYPD custody"; h add broke out with Jean Grey's help, possessed by her, recaptured
+minnerva: "shot down by her (Carol)" WRONG -> shot down by Maria Rambeau
+hood(Parker Robbins): h end -> Riri beat him and took the cloak, leaving him powerless; he went looking for new magic
+paladin: h -> an impostor using an inherited mercenary title; hunts Vision for the Client, then helps free him
+peterparker: st "Alive; still forgotten by the world" (drop "Ned is starting to remember")
+reed: h "then teleported Earth into a trap" -> planned to teleport Earth away; when that failed, lured Galactus to a portal
+gambit: st "Alive (survival shown at the TVA)"
+shallabal: st "Unknown; went through the portal with Galactus"
+collector: h add sold Knowhere to the Guardians
+ultron: h/st rewrite VisionQuest part; st "At large in a rebuilt body"
+horton: o/h rewrite (no "brain patterns")
+vision: h end rewrite; st "Alive; travelling with Tommy"
+jocasta: st Destroyed by Horton; nanobots rebuilt Ultron
+doom: h "awakens Wanda at Mount Wundagore"
+wanda: st "Buried under Mount Wundagore (2024); awakened by Doctor Doom"
+wkabi: st "Alive; stripped of his position"
+metzger: name Bill Metzger; st Disappeared
+fisk: st "Exiled from New York"
+vanessa: st Deceased; h add
+thor: "Crowned Valkyrie queen" -> king
+raza: st alive; Stane betrayed him; resurfaces in VisionQuest
+simon: ab add ionic energy

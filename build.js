@@ -38,6 +38,11 @@ for (const [k,v] of Object.entries(V.titles)) { const t=titles.find(t=>t.id===k)
 for (const [k,v] of Object.entries(V.events)) { const e=M.events.find(e=>e[0]===k); if(!e) err.push('verified event '+k); else e[5]=v; }
 for (const [k,v] of Object.entries(V.years)) { const e=M.events.find(e=>e[0]===k); if(!e) err.push('verified year '+k); else e[2]=v; }
 for (const [k,m] of Object.entries(V.roles)) { const c=C.find(c=>c.id===k); if(!c) err.push('verified role '+k); else { Object.keys(m).forEach(t=>tId.has(t)||err.push('verified role title '+k+' '+t)); Object.assign(c.ap,m); } }
+const VB=require('./data/verified-bios.js');
+for (const [k,v] of Object.entries(VB.chars)) { const c=C.find(c=>c.id===k); if(!c) err.push('bio '+k); else Object.assign(c,v); }
+for (const [k,v] of Object.entries(VB.species)) { const r=M.species.find(r=>r[0]===k); if(!r) err.push('bio species '+k); else r[2]=v; }
+for (const [k,v] of Object.entries(VB.orgs)) { const r=M.orgs.find(r=>r[0]===k); if(!r) err.push('bio org '+k); else r[3]=v; }
+for (const [k,v] of Object.entries(VB.places)) { const r=M.places.find(r=>r[0]===k); if(!r) err.push('bio place '+k); else r[4]=v; }
 // Story order for events that share a year and a title: [event, the event it should come before]
 const BEFORE=[['e-lagos','e-accords'],['e-helicarrier','e-nyc'],['e-coulsondeath','e-nyc'],['e-ultronborn','e-sokovia'],['e-visionborn','e-sokovia'],['e-quicksilver','e-sokovia'],
  ['e-statesman','e-wakanda'],['e-gamora','e-wakanda'],['e-titan','e-wakanda'],['e-stormbreaker','e-wakanda'],['e-unsnap','e-earth'],['e-natasha','e-unsnap'],
