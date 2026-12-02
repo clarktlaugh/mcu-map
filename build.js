@@ -38,6 +38,12 @@ for (const [k,v] of Object.entries(V.titles)) { const t=titles.find(t=>t.id===k)
 for (const [k,v] of Object.entries(V.events)) { const e=M.events.find(e=>e[0]===k); if(!e) err.push('verified event '+k); else e[5]=v; }
 for (const [k,v] of Object.entries(V.years)) { const e=M.events.find(e=>e[0]===k); if(!e) err.push('verified year '+k); else e[2]=v; }
 for (const [k,m] of Object.entries(V.roles)) { const c=C.find(c=>c.id===k); if(!c) err.push('verified role '+k); else { Object.keys(m).forEach(t=>tId.has(t)||err.push('verified role title '+k+' '+t)); Object.assign(c.ap,m); } }
+const E2=require('./data/enrich2.js');
+for (const [k,v] of Object.entries(E2.bios)) { const c=C.find(c=>c.id===k); if(!c) err.push('enrich2 bio '+k); else Object.assign(c,v); }
+for (const [k,v] of Object.entries(E2.affadd)) { const c=C.find(c=>c.id===k); if(!c) {err.push('enrich2 aff '+k);continue;} v.forEach(o=>{ if(!og.has(o)) err.push('enrich2 org '+k+' '+o); else if(!c.aff.includes(o)) c.aff.push(o); }); }
+for (const [k,v] of Object.entries(E2.species)) { const c=C.find(c=>c.id===k); if(!c) err.push('enrich2 sp '+k); else { v.forEach(x=>sp.has(x)||err.push('enrich2 species '+x)); c.sp=v; } }
+for (const [k,v] of Object.entries(E2.vradd)) { const c=C.find(c=>c.id===k); if(!c) err.push('enrich2 vr '+k); else { v.forEach(r=>{un.has(r[0])||err.push('enrich2 vr u '+r[0]); r[3].forEach(t=>tId.has(t)||err.push('enrich2 vr t '+t));}); c.vr=[...(c.vr||[]),...v]; } }
+M.assoc.push(...E2.assoc);
 const VB=require('./data/verified-bios.js');
 for (const [k,v] of Object.entries(VB.chars)) { const c=C.find(c=>c.id===k); if(!c) err.push('bio '+k); else Object.assign(c,v); }
 for (const [k,v] of Object.entries(VB.species)) { const r=M.species.find(r=>r[0]===k); if(!r) err.push('bio species '+k); else r[2]=v; }
@@ -52,7 +58,8 @@ for (const [a,b] of BEFORE) { const i=M.events.findIndex(e=>e[0]===a); if(i<0||!
 const evId=new Set(M.events.map(e=>e[0]));
 for (const p of M.places) { un.has(p[2])||err.push('pl u '+p[0]); p[5].forEach(s=>tId.has(s)||err.push(`pl t ${p[0]} ${s}`)); p[6].forEach(s=>evId.has(s)||err.push(`pl e ${p[0]} ${s}`)); }
 for (const r of M.relations) [r[0], r[1]].forEach(s => cId.has(s) || err.push('rel ' + s));
-const pre={t:tId,c:cId,ev:evId,o:og,s:sp,i:new Set(M.items.map(i=>i[0])),p:new Set(M.places.map(p=>p[0])),u:un};
+const vId=new Set(C.flatMap(c=>(c.vr||[]).map((_,i)=>c.id+'-'+i)));
+const pre={v:vId,t:tId,c:cId,ev:evId,o:og,s:sp,i:new Set(M.items.map(i=>i[0])),p:new Set(M.places.map(p=>p[0])),u:un};
 for (const a of M.assoc) for (const x of [a[0],a[1]]) { const [k,...r]=x.split('-'); if(!pre[k]||!pre[k].has(r.join('-'))) err.push('assoc '+x); }
 if (err.length) { console.error(err.join('\n')); process.exit(1); }
 const out = { titles, chars: C, species: M.species, orgs: M.orgs, universes: M.universes, events: M.events, items: M.items, relations: M.relations, places: M.places, assoc: M.assoc };

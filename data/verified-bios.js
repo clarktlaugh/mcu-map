@@ -67,6 +67,7 @@ places: {
  tower:"Stark's Manhattan tower, Avengers headquarters until the Battle of Sokovia; later bought by Valentina and renamed the Watchtower.",
 },
 orgs: {
+ illuminati:"Earth-838's secret council of heroes, founded by that world's Stephen Strange: Charles Xavier, Captain Carter, Black Bolt, Reed Richards, Maria Rambeau's Captain Marvel and Baron Mordo. They executed their own Strange after he caused an incursion, and all but Mordo were killed by Wanda.",
  hand:"Ancient criminal order founded by five 'fingers' banished from K'un-Lun, seeking immortality. A surviving faction resurfaces in Brand New Day.",
 },
 };
