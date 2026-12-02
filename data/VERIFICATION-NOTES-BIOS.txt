@@ -40,3 +40,10 @@ vanessa: st Deceased; h add
 thor: "Crowned Valkyrie queen" -> king
 raza: st alive; Stane betrayed him; resurfaces in VisionQuest
 simon: ab add ionic energy
+
+HEADLINE PASS
+clint: drop "raised in the circus" (not in the MCU)
+strange: he did not become Sorcerer Supreme; Wong did because Strange was blipped
+rocket: taken from Earth; escaped the High Evolutionary labs (not Counter-Earth)
+agatha: coven tried to execute her (she was not executed)
+shuri/marc/peter: status and ability updates

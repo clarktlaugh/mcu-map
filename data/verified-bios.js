@@ -26,7 +26,7 @@ chars: {
  minnerva:{h:"Resented Carol; shot down by Maria Rambeau."},
  hood:{h:"Leader of a Chicago heist crew who got his demonic cloak through Mephisto. He recruited Riri for jobs, then turned on her. She beat him and took the cloak, leaving him powerless and looking for new magic."},
  paladin:{st:"Alive", h:"An impostor using a mercenary title passed down for generations. He hunted Vision and Tommy for the Client, lost the contract, and in the end helped free Vision and Jocasta."},
- peter:{st:"Alive; still forgotten by the world", h:"Recruited by Tony Stark at 15 and mentored by him. Dusted on Titan, returned, and mourned Tony. Exposed by Mysterio, he asked Strange to erase that, causing a multiverse breach. After May's death he had Strange make the entire world forget Peter Parker. Four years on, his body began mutating; he mistook Jean Grey for a villain, then learned what Damage Control's Bill Metzger had done to her sister and took a bullet to save her."},
+ peter:{st:"Alive; still forgotten by the world", ab:"Spider-strength, agility and wall-crawling; spider-sense; genius scientist; web-shooters, and lately organic webbing.", h:"Recruited by Tony Stark at 15 and mentored by him. Dusted on Titan, returned, and mourned Tony. Exposed by Mysterio, he asked Strange to erase that, causing a multiverse breach. After May's death he had Strange make the entire world forget Peter Parker. Four years on, his body began mutating; he mistook Jean Grey for a villain, then learned what Damage Control's Bill Metzger had done to her sister and took a bullet to save her."},
  reed:{h:"Led the Fantastic Four to defend Earth. When Galactus demanded the infant Franklin, he planned to teleport the whole planet away, and when that failed he lured Galactus to a single portal. His Earth-838 variant sat on the Illuminati and was killed by Wanda."},
  gambit:{st:"Alive (seen surviving on a TVA monitor)"},
  surfer:{st:"Unknown; went through the portal with Galactus"},
@@ -45,6 +45,13 @@ chars: {
  raza:{st:"Alive", h:"Sold the Mark I's remains to Stane, who betrayed him and took the armor. He resurfaces years later in VisionQuest."},
  jean:{h:"Possessed New Yorkers' minds to strike at the Department of Damage Control, which had kidnapped her sister Sara, who died in its experiments. Peter helped capture her, learned the truth, and stopped her from killing Bill Metzger. She kept him alive after he took a bullet for her, then left the city."},
  salinger:{n:"Gregory Sallinger"},
+ // Headline characters, checked against their own Wikipedia articles
+ clint:{o:"A master archer and S.H.I.E.L.D. agent with no superpowers."},
+ strange:{h:"Defeated Dormammu with the Time Stone and became guardian of the New York Sanctum. Gave the Time Stone to Thanos after seeing the one future in 14,000,605 where they win. Because he was lost in the Blip, Wong became Sorcerer Supreme in his place. His spell for Peter broke the multiverse; he then fought Wanda and met Clea after an incursion."},
+ rocket:{o:"A raccoon cub taken from Earth by the High Evolutionary, who gave him intelligence and cybernetics as subject 89P13; he escaped the labs after his friends were killed."},
+ agatha:{h:"Her coven tried to execute her in 1693 for practicing dark magic; she absorbed their power instead and lived for centuries, luring witches onto the 'Witches' Road' to take their power after her son Nicholas died. She was drawn to Westview, was defeated and trapped by Wanda, then walked the Road with Billy, Rio Vidal (Death) and others. She gave her life to protect Billy and returned as a ghost."},
+ shuri:{st:"Alive; Black Panther (M'Baku holds the throne)"},
+ marc:{st:"Alive; freed from Khonshu's service, though Jake Lockley still serves him"},
  simon:{ab:"Ionic energy: super strength, durability, flight and explosive discharges."},
 },
 species: {
