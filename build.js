@@ -29,6 +29,16 @@ for (const c of C) {
 }
 for (const e of M.events) { e[3].forEach(s => tId.has(s) || err.push(`ev t ${e[0]} ${s}`)); e[4].forEach(s => cId.has(s) || err.push(`ev c ${e[0]} ${s}`)); un.has(e[6]) || err.push('ev u ' + e[0]); }
 for (const i of M.items) { i[3].forEach(s => tId.has(s) || err.push(`it t ${i[0]} ${s}`)); i[4].forEach(s => cId.has(s) || err.push(`it c ${i[0]} ${s}`)); }
+const ED=require('./data/eventdesc.js');
+for (const e of M.events) if (ED[e[0]]) e[5]=ED[e[0]];
+for (const k of Object.keys(ED)) if(!M.events.find(e=>e[0]===k)) err.push('eventdesc '+k);
+for (const [id,n,y,t,c,d,u,pl] of require('./data/events2.js')) { if(M.events.find(e=>e[0]===id)) err.push('dup event '+id); M.events.push([id,n,y,t,c,d,u]); (pl||[]).forEach(p=>{const row=M.places.find(r=>r[0]===p); if(!row) err.push('ev place '+id+' '+p); else row[6].push(id);}); }
+// Story order for events that share a year and a title: [event, the event it should come before]
+const BEFORE=[['e-lagos','e-accords'],['e-helicarrier','e-nyc'],['e-coulsondeath','e-nyc'],['e-ultronborn','e-sokovia'],['e-visionborn','e-sokovia'],['e-quicksilver','e-sokovia'],
+ ['e-statesman','e-wakanda'],['e-gamora','e-wakanda'],['e-titan','e-wakanda'],['e-stormbreaker','e-wakanda'],['e-unsnap','e-earth'],['e-natasha','e-unsnap'],
+ ['e-tchakadeath','e-coup'],['e-thorbanished','e-destroyer'],['e-odin','e-ragnarok'],['e-sakaar','e-ragnarok'],['e-frigga','e-convergence'],['e-monaco','e-expo'],
+ ['e-illuminati','e-wundagore'],['e-bangle','e-clandestines'],['e-vault','e-sentry'],['e-adamantium','e-redhulk'],['e-bucky','e-adamantium'],['e-maydeath','e-forget'],['e-tchalladeath','e-talokan'],['e-shuripanther','e-talokan']];
+for (const [a,b] of BEFORE) { const i=M.events.findIndex(e=>e[0]===a); if(i<0||!M.events.find(e=>e[0]===b)){err.push('before '+a+' '+b);continue;} const [row]=M.events.splice(i,1); M.events.splice(M.events.findIndex(e=>e[0]===b),0,row); }
 const evId=new Set(M.events.map(e=>e[0]));
 for (const p of M.places) { un.has(p[2])||err.push('pl u '+p[0]); p[5].forEach(s=>tId.has(s)||err.push(`pl t ${p[0]} ${s}`)); p[6].forEach(s=>evId.has(s)||err.push(`pl e ${p[0]} ${s}`)); }
 for (const r of M.relations) [r[0], r[1]].forEach(s => cId.has(s) || err.push('rel ' + s));
