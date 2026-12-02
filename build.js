@@ -33,6 +33,11 @@ const ED=require('./data/eventdesc.js');
 for (const e of M.events) if (ED[e[0]]) e[5]=ED[e[0]];
 for (const k of Object.keys(ED)) if(!M.events.find(e=>e[0]===k)) err.push('eventdesc '+k);
 for (const [id,n,y,t,c,d,u,pl] of require('./data/events2.js')) { if(M.events.find(e=>e[0]===id)) err.push('dup event '+id); M.events.push([id,n,y,t,c,d,u]); (pl||[]).forEach(p=>{const row=M.places.find(r=>r[0]===p); if(!row) err.push('ev place '+id+' '+p); else row[6].push(id);}); }
+const V=require('./data/verified.js');
+for (const [k,v] of Object.entries(V.titles)) { const t=titles.find(t=>t.id===k); if(!t) err.push('verified title '+k); else Object.assign(t,v); }
+for (const [k,v] of Object.entries(V.events)) { const e=M.events.find(e=>e[0]===k); if(!e) err.push('verified event '+k); else e[5]=v; }
+for (const [k,v] of Object.entries(V.years)) { const e=M.events.find(e=>e[0]===k); if(!e) err.push('verified year '+k); else e[2]=v; }
+for (const [k,m] of Object.entries(V.roles)) { const c=C.find(c=>c.id===k); if(!c) err.push('verified role '+k); else { Object.keys(m).forEach(t=>tId.has(t)||err.push('verified role title '+k+' '+t)); Object.assign(c.ap,m); } }
 // Story order for events that share a year and a title: [event, the event it should come before]
 const BEFORE=[['e-lagos','e-accords'],['e-helicarrier','e-nyc'],['e-coulsondeath','e-nyc'],['e-ultronborn','e-sokovia'],['e-visionborn','e-sokovia'],['e-quicksilver','e-sokovia'],
  ['e-statesman','e-wakanda'],['e-gamora','e-wakanda'],['e-titan','e-wakanda'],['e-stormbreaker','e-wakanda'],['e-unsnap','e-earth'],['e-natasha','e-unsnap'],
