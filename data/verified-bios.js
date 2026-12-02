@@ -52,6 +52,11 @@ chars: {
  agatha:{h:"Her coven tried to execute her in 1693 for practicing dark magic; she absorbed their power instead and lived for centuries, luring witches onto the 'Witches' Road' to take their power after her son Nicholas died. She was drawn to Westview, was defeated and trapped by Wanda, then walked the Road with Billy, Rio Vidal (Death) and others. She gave her life to protect Billy and returned as a ghost."},
  shuri:{st:"Alive; Black Panther (M'Baku holds the throne)"},
  marc:{st:"Alive; freed from Khonshu's service, though Jake Lockley still serves him"},
+ // Checked one by one against their own Wikipedia articles
+ jessica:{h:"Was controlled by Kilgrave, killed him, ran Alias Investigations, and teamed with the Defenders. She has a daughter, Danielle, with Luke Cage, and returned to join Matt Murdock's resistance against Fisk in Born Again."},
+ frank:{o:"A Marine whose wife and two children were killed when a sting on three gangs turned into a shootout in Central Park. He later tied it to Operation Cerberus, the covert unit he had served in under CIA officer William Rawlins."},
+ daisy:{o:"Born Daisy Johnson to the Inhuman Jiaying and doctor Calvin Johnson (who later called himself Zabo); taken by HYDRA as a baby and raised by nuns as the orphan 'Skye'. Terrigen mist unlocked her power to make vibrations.", h:"A hacktivist who joined S.H.I.E.L.D., discovered her Inhuman nature and her family, and became the agent Quake. Briefly a vigilante, she fought Hive, the Framework, Graviton and the Chronicoms, and ended working alongside Daniel Sousa and her sister Kora."},
+ logan:{h:"Branded the 'worst Wolverine' by the TVA: his X-Men were killed while he was out drinking, and he answered with a killing spree. Deadpool dragged him from his world to replace the dead Logan of Earth-10005; in the Void he fought Cassandra Nova and found redemption, and the TVA let him stay in Wade's world."},
  simon:{ab:"Ionic energy: super strength, durability, flight and explosive discharges."},
 },
 species: {
