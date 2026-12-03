@@ -46,6 +46,7 @@ for (const [k,v] of Object.entries(E2.vradd)) { const c=C.find(c=>c.id===k); if(
 M.assoc.push(...E2.assoc);
 const VB=require('./data/verified-bios.js');
 for (const [k,v] of Object.entries(VB.chars)) { const c=C.find(c=>c.id===k); if(!c) err.push('bio '+k); else Object.assign(c,v); }
+for (const [k,v] of Object.entries(VB.status)) { const c=C.find(c=>c.id===k); if(!c) err.push('status '+k); else c.st=v; }
 for (const [k,v] of Object.entries(VB.species)) { const r=M.species.find(r=>r[0]===k); if(!r) err.push('bio species '+k); else r[2]=v; }
 for (const [k,v] of Object.entries(VB.orgs)) { const r=M.orgs.find(r=>r[0]===k); if(!r) err.push('bio org '+k); else r[3]=v; }
 for (const [k,v] of Object.entries(VB.places)) { const r=M.places.find(r=>r[0]===k); if(!r) err.push('bio place '+k); else r[4]=v; }
